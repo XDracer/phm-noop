@@ -67,5 +67,8 @@ struct NOOPShortcuts: AppShortcutsProvider {
         AppShortcut(intent: BackupDataIntent(),
                     phrases: ["Back up \(.applicationName)", "Back up my \(.applicationName) data"],
                     shortTitle: "Back Up Data", systemImageName: "externaldrive.badge.checkmark")
+        AppShortcut(intent: LogWeighInIntent(),
+                    phrases: ["Log a weigh-in in \(.applicationName)", "Save my weight in \(.applicationName)"],
+                    shortTitle: "Log a Weigh-in", systemImageName: "scalemass")
     }
 }
