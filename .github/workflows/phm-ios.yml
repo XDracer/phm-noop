@@ -1,0 +1,103 @@
+# Builds the PHM iPhone app (Forge features + the Night look) and publishes an unsigned IPA that SideStore,
+# AltStore or Sideloadly sign with your own Apple ID.
+#
+# Runs on every push to main and from the Actions tab. The IPA lands on the rolling "latest" release, so it can
+# be downloaded from a phone without opening GitHub's artifact view.
+#
+# Forge's own workflows were removed from this copy: they build Android, macOS, the Watch and more, which only
+# burns macOS minutes here. Only this one runs.
+name: iOS IPA (PHM)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'android/**', 'marketing/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phm-ios
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    # iOS 26 Liquid Glass needs the iOS 26 SDK, so Xcode 26, so macos-26 (as in Forge).
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Version
+        id: meta
+        run: |
+          set -euo pipefail
+          VER=$(grep -E '^\s+MARKETING_VERSION:' project.yml | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
+          SHORT=$(git rev-parse --short HEAD)
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          echo "short=$SHORT" >> "$GITHUB_OUTPUT"
+          echo "stamp=phm-$SHORT-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+
+      # Own identifiers, so this app installs next to Aura, NOOP or Forge instead of replacing them.
+      - name: Bundle identifiers
+        run: printf 'BUNDLE_ID_PREFIX = com.phmnoop\n' > Config/BundleIdSecrets.xcconfig
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Cache Nomic build inputs
+        uses: actions/cache@v4
+        with:
+          path: Vendor/Nomic
+          key: nomic-${{ hashFiles('Tools/bootstrap-nomic.sh') }}
+
+      # Must run before xcodegen (see Forge's fork-testing-build.yml): the project lists Vendor/Nomic's contents.
+      - name: Bootstrap Nomic runtime
+        run: Tools/bootstrap-nomic.sh
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build NOOPiOS (unsigned, Release)
+        run: |
+          set -o pipefail
+          xcodebuild -scheme NOOPiOS -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            NOOP_BUILD_STAMP="${{ steps.meta.outputs.stamp }}" \
+            build > build.log 2>&1 || { grep -E ' error: ' build.log | sort -u | head -60; tail -30 build.log; exit 1; }
+          tail -3 build.log
+
+      - name: Package IPAs
+        run: |
+          set -euo pipefail
+          APP=$(find build/dd/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' -type d | head -1)
+          test -n "$APP" || { echo ".app not found"; exit 1; }
+          Tools/anonymize-ios-app.sh "$APP"
+          Tools/package-ios-ipas.sh "$APP" PHM-ios-unsigned.ipa PHM-ios-full-unsigned.ipa
+          shasum -a 256 PHM-ios-*.ipa | tee PHM-ios.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phm-ios
+          path: |
+            PHM-ios-*.ipa
+            PHM-ios.sha256
+          retention-days: 7
+
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.meta.outputs.ver }}
+          SHORT: ${{ steps.meta.outputs.short }}
+        run: |
+          set -euo pipefail
+          NOTES="PHM ${VER} (${SHORT}). Install PHM-ios-unsigned.ipa with SideStore, AltStore or Sideloadly."
+          if gh release view latest >/dev/null 2>&1; then
+            git push -f origin "HEAD:refs/tags/latest"
+            gh release edit latest --title "PHM ${VER} (${SHORT})" --notes "$NOTES"
+          else
+            gh release create latest --title "PHM ${VER} (${SHORT})" --notes "$NOTES" --target "$GITHUB_SHA"
+          fi
+          gh release upload latest PHM-ios-unsigned.ipa PHM-ios-full-unsigned.ipa PHM-ios.sha256 --clobber

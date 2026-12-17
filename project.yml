@@ -312,8 +312,8 @@ targets:
       path: StrandiOS/Resources/Info.plist
       properties:
         CFBundleName: NOOP Forge
-        # NOOP Forge fork: home-screen name (upstream: NOOP; called NOOP AI / NOOP Grit before).
-        CFBundleDisplayName: NOOP Forge
+        # PHM build: home-screen name (Forge: NOOP Forge; upstream: NOOP).
+        CFBundleDisplayName: Noop PHM
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NOOPBuildStamp: "$(NOOP_BUILD_STAMP)"
