@@ -516,9 +516,17 @@ extension StandardHRSource: @preconcurrency CBPeripheralDelegate {
             loggedFirstHR = true
             log("HR-strap: receiving data — first sample \(parsed.hr) bpm (rr beats: \(parsed.rr.count))")
         }
-        live.heartRate = parsed.hr
-        live.setRRIntervals(parsed.rr)
         live.connected = true
+        // #127: a chest strap whose pod is off the strap (or the strap off the skin) keeps sending a number,
+        // and says so in its contact flags. The live readout shows no heart rate then rather than a rising
+        // value nobody's heart produced. The reading is still stored with its contact state, which the
+        // collector already reads.
+        if parsed.contact == .supportedNotDetected {
+            live.clearLiveHeartRate()
+        } else {
+            live.heartRate = parsed.hr
+            live.setRRIntervals(parsed.rr)
+        }
         enqueue(hr: parsed.hr, rr: parsed.rr, contact: parsed.contact)
     }
 }
