@@ -282,9 +282,9 @@ public struct OnboardingWizard: View {
             #if os(iOS)
             // The tour on Today starts as the onboarding ends (round 7): four things to do once, by hand.
             HelpTour.start()
-            // Someone who chose no look gets Daylight, the one the concept settled on for a first start.
+            // Someone who chose no look gets Night, the PHM build's own look.
             if UserDefaults.standard.object(forKey: NoopVisualStyle.ForgeColorProfile.storageKey) == nil {
-                ForgeLook.daylight.apply()
+                ForgeLook.night.apply()
                 ForgeDesignPrefs.applyStoredProfile()
             }
             #endif

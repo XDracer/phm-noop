@@ -112,6 +112,10 @@ enum ForgeColor {
         case .ember:
             table = [.today: (0xEBD2B0, 0x3D2410), .training: (0xE9D3B8, 0x33200F),
                      .sleep: (0xE2D2C4, 0x2E1F1A), .health: (0xE6D8B8, 0x30270F), .nutrition: (0xF0D2BC, 0x3F2013)]
+        // Night: black pages with only a faint glow of each area's colour at the top, so the figures carry it.
+        case .night:
+            table = [.today: (0xCFE4FF, 0x08182B), .training: (0xF2F2F7, 0x1A0E04),
+                     .sleep: (0xE0DAFF, 0x120F2E), .health: (0xCDEFDC, 0x06221A), .nutrition: (0xFFE0D6, 0x220C07)]
         case .sage:
             table = [.today: (0xD6E0D2, 0x1F2C25), .training: (0xDCE3CE, 0x262D1E),
                      .sleep: (0xD6DDD8, 0x20292A), .health: (0xCFE0D4, 0x1A2E25), .nutrition: (0xE2DCCF, 0x2C2820)]
@@ -127,7 +131,7 @@ enum ForgeColor {
 
     /// The tab bar's colour for the open tab. Colorful gives each area its own, as Apple's apps do.
     static func tabTint(_ tab: ForgeTab?) -> Color {
-        guard NoopVisualStyle.forgeProfile == .colorful else { return accent }
+        guard NoopVisualStyle.forgeProfile == .colorful || NoopVisualStyle.forgeProfile == .night else { return accent }
         switch tab {
         case .today: return dyn(0x007AFF, 0x0A84FF)
         // The page's own orange (calm-chrome round, 2026-12-14): the bar was green while the page spoke orange.

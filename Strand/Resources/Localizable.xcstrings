@@ -835324,6 +835324,40 @@
           }
         }
       }
+    },
+    "Black and bold: your scores in bright colour on a dark screen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black and bold: your scores in bright colour on a dark screen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noir et net : tes scores en couleurs vives sur un écran sombre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwarz und klar: deine Werte in kräftigen Farben auf dunklem Grund."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Negro y nítido: tus puntuaciones en colores vivos sobre fondo oscuro."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nero e deciso: i tuoi punteggi a colori vivaci su schermo scuro."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

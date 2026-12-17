@@ -80,7 +80,7 @@ public enum NoopVisualStyle {
 
     /// How the new design colours the whole app. Colorful is the default; the other three are calmer.
     public enum ForgeColorProfile: String, CaseIterable, Identifiable, Sendable {
-        case colorful, stone, slate, sage, ember
+        case colorful, stone, slate, sage, ember, night
         public var id: String { rawValue }
         public static let storageKey = "noop.forgeDesign.colorProfile"
         public static func resolve(_ raw: String?) -> ForgeColorProfile { raw.flatMap(ForgeColorProfile.init) ?? .colorful }
@@ -113,6 +113,14 @@ public enum NoopVisualStyle {
                              inset: pair("#F1E4CF", "#2A2119"), border: pair("#A8957C", "#5A4A3A"),
                              borderHighlight: pair("#FFFFFF", "#5A4A3A"), divider: pair("#A8957C", "#5A4A3A"),
                              accent: pair("#B8501A", "#F0924A"), onAccent: pair("#FFFFFF", "#2A1405"))
+            // Night (PHM): a true-black canvas with graphite cards, the data in bright colours on top. Always shown
+            // dark (StrandiOSApp forces the scheme); the light values only keep the contrast floors honest.
+            case .night:
+                return .init(canvas: pair("#F2F2F7", "#000000"), surface: pair("#FFFFFF", "#121417"),
+                             surfaceTop: pair("#FFFFFF", "#16191C"), surfaceBottom: pair("#FBFBFD", "#0E1012"),
+                             inset: pair("#E9E9EE", "#1C2024"), border: pair("#AEAEB2", "#4A5058"),
+                             borderHighlight: pair("#FFFFFF", "#3A4047"), divider: pair("#AEAEB2", "#2C3137"),
+                             accent: pair("#0066B8", "#3DB8FF"), onAccent: pair("#FFFFFF", "#00131F"))
             case .sage:
                 return .init(canvas: pair("#EFF2EC", "#0B100D"), surface: pair("#FFFFFF", "#151B17"),
                              surfaceTop: pair("#FFFFFF", "#181F1A"), surfaceBottom: pair("#F9FBF8", "#121714"),

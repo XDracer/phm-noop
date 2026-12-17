@@ -366,12 +366,14 @@ extension SettingsPageContent {
             (NoopVisualStyle.ForgeColorProfile.slate.rawValue, Text("Slate")),
             (NoopVisualStyle.ForgeColorProfile.sage.rawValue, Text("Sage")),
             (NoopVisualStyle.ForgeColorProfile.ember.rawValue, Text("Ember")),
+            (NoopVisualStyle.ForgeColorProfile.night.rawValue, Text("Night")),
         ], selection: $forgeProfileRaw) { raw in
             switch NoopVisualStyle.ForgeColorProfile.resolve(raw) {
             case .colorful: ProfilePreview(colors: [.pink, .green, .cyan])
             case .stone: ProfilePreview(colors: [Color(red: 0.91, green: 0.71, blue: 0.29), Color(red: 0.76, green: 0.46, blue: 0.20), Color(red: 0.60, green: 0.24, blue: 0.11)])
             case .slate: ProfilePreview(colors: [Color(red: 0.56, green: 0.70, blue: 0.86), Color(red: 0.40, green: 0.53, blue: 0.69), Color(red: 0.25, green: 0.37, blue: 0.52)])
             case .ember: ProfilePreview(colors: [Color(red: 0.94, green: 0.57, blue: 0.29), Color(red: 0.72, green: 0.31, blue: 0.10), Color(red: 0.36, green: 0.29, blue: 0.23)])
+            case .night: ProfilePreview(colors: [Color(red: 0.24, green: 0.72, blue: 1.0), Color(red: 0.24, green: 0.86, blue: 0.59), Color(red: 0.07, green: 0.08, blue: 0.09)])
             case .sage: ProfilePreview(colors: [Color(red: 0.61, green: 0.78, blue: 0.66), Color(red: 0.45, green: 0.60, blue: 0.49), Color(red: 0.29, green: 0.42, blue: 0.32)])
             }
         }

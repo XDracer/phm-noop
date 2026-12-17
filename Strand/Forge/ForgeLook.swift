@@ -8,7 +8,7 @@ import Foundation
 ///
 /// Analysis migration required: no. Appearance only.
 enum ForgeLook: String, CaseIterable, Codable, Sendable {
-    case daylight, coast, calm, clear
+    case night, daylight, coast, calm, clear
 
     /// One setting a look writes: the key both apps store it under and its value.
     struct Setting: Equatable, Encodable, Sendable {
@@ -20,6 +20,7 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
 
     var title: String {
         switch self {
+        case .night: return String(localized: "Night")
         case .daylight: return String(localized: "Daylight")
         case .coast: return String(localized: "Coast")
         case .calm: return String(localized: "Calm")
@@ -29,6 +30,7 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
 
     var blurb: String {
         switch self {
+        case .night: return String(localized: "Black and bold: your scores in bright colour on a dark screen.")
         case .daylight: return String(localized: "Colourful, with the mountain sky changing through the day behind light cards.")
         case .coast: return String(localized: "Cool slate colours by the sea, with firmer cards.")
         case .calm: return String(localized: "Warm stone colours, a meadow and classic rings.")
@@ -38,6 +40,7 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
 
     var symbol: String {
         switch self {
+        case .night: return "moon.stars.fill"
         case .daylight: return "sun.max.fill"
         case .coast: return "water.waves"
         case .calm: return "leaf.fill"
@@ -47,6 +50,7 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
 
     var colorRole: String {
         switch self {
+        case .night: return "indigo"
         case .daylight: return "orange"
         case .coast: return "teal"
         case .calm: return "brown"
@@ -61,6 +65,8 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
         let profile = "noop.forgeDesign.colorProfile", sky = "noop.showDayCycleBackground", motif = "noop.sceneMotif"
         let behind = "noop.skyBehindCards", cards = "noop.cardOpacityPercent", rings = "noop.scoreRingStyle"
         switch self {
+        case .night:
+            return [s(profile, "night"), b(sky, false), b(behind, false), i(cards, 100), s(rings, "colored")]
         case .daylight:
             return [s(profile, "colorful"), b(sky, true), s(motif, "alps"), b(behind, true), i(cards, 75), s(rings, "organic")]
         case .coast:
