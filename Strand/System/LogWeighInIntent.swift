@@ -14,7 +14,8 @@ import WhoopStore
 struct LogWeighInIntent: AppIntent {
     static var title: LocalizedStringResource = "Log a Weigh-in"
     static var description = IntentDescription("Save a weight in kilograms, for example the latest one your Zepp scale wrote to Apple Health.")
-    static var openAppWhenRun = false
+    /// The live `AppModel` (and its store) exists only in the app's own process, so the app opens to save it.
+    static var openAppWhenRun = true
 
     @Parameter(title: "Weight (kg)")
     var kilograms: Double
@@ -28,7 +29,7 @@ struct LogWeighInIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard let model = AppModel.shared else { throw NOOPIntentError.notRunning }
+        guard let model = AppModel.shared else { return .result(dialog: "Open the app once, then run this again.") }
         guard kilograms >= 20, kilograms <= 400 else { return .result(dialog: "That weight looks wrong (kg).") }
         let at = measuredAt ?? Date()
         let kg = (kilograms * 100).rounded() / 100
