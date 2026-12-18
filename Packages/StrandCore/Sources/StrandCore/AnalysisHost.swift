@@ -39,6 +39,8 @@ public struct AnalysisSettings: Equatable, Sendable {
     /// Lab: a WHOOP 4.0's unconfirmed SpO2 candidate (`spo2_candidate_86`, #2945) reaches the Blood Oxygen
     /// tile. Off by default; the 5/MG candidate does not depend on it.
     public var whoop4Spo2Candidate: Bool
+    /// Settings: recovery and Effort from the open WHOOP-style formulas (`WhoopStyleScores`) instead of Forge's own.
+    public var whoopStyleScores: Bool
 
     public init(spo2CandidateDisplay: Bool, sleepStagerV2: Bool,
                 motionAwareWake: Bool, deepHrvWindow: Bool, dayCycleMode: DayCycleMode, rhythmAge: Bool,
@@ -46,7 +48,9 @@ public struct AnalysisSettings: Equatable, Sendable {
                 traces: Set<TestDomain>, effortStrengthBonus: Bool = false,
                 sleepStagerMethod: SleepStager.Method? = nil,
                 sleepStagingRecipe: SleepStager.StagingRecipe = .standard,
-                whoop4Spo2Candidate: Bool = false) {
+                whoop4Spo2Candidate: Bool = false,
+                whoopStyleScores: Bool = false) {
+        self.whoopStyleScores = whoopStyleScores
         self.spo2CandidateDisplay = spo2CandidateDisplay
         self.whoop4Spo2Candidate = whoop4Spo2Candidate
         self.sleepStagerMethod = sleepStagerMethod ?? (sleepStagerV2 ? .v2 : .v1)

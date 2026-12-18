@@ -132,6 +132,8 @@ enum PuffinExperiment {
     /// minutes to its day's load before the curve. Default OFF: the scale rests on an assumed RPE 7 in the WHOOP
     /// exports it was fitted on.
     static let effortStrengthBonusKey = "noopEffortStrengthBonus"
+    /// Settings → "WHOOP-style scores" (PHM): recovery and Effort from the open whoop-formulas model.
+    static let whoopStyleScoresKey = "phm.whoopStyleScores"
 
     static var effortStrengthBonusEnabled: Bool { UserDefaults.standard.bool(forKey: effortStrengthBonusKey) }
 

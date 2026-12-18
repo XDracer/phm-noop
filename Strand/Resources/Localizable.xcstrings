@@ -835988,6 +835988,74 @@
           }
         }
       }
+    },
+    "WHOOP-style scores" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHOOP-style scores"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scores style WHOOP"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scores im WHOOP-Stil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puntuaciones estilo WHOOP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punteggi stile WHOOP"
+          }
+        }
+      }
+    },
+    "Recovery and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recovery and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La récupération et l'effort viennent de formules ouvertes calées sur les scores WHOOP (whoop-formulas, MIT). Plus proches de WHOOP chez la personne sur qui elles ont été réglées, mais pas prouvées plus justes. L'effort reste sur 0-100. Désactiver remet les scores habituels."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholung und Belastung aus offenen Formeln, die an WHOOPs Werte angepasst wurden (whoop-formulas, MIT). Näher an WHOOP bei der Person, an der sie angepasst wurden, aber nicht nachweislich genauer. Belastung bleibt auf 0-100. Ausschalten bringt die üblichen Werte zurück."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recuperación y esfuerzo con fórmulas abiertas ajustadas a las puntuaciones de WHOOP (whoop-formulas, MIT). Más cercanas a WHOOP en la persona con la que se ajustaron, sin estar probadas como más precisas. El esfuerzo sigue en 0-100. Al desactivarlo vuelven las puntuaciones habituales."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupero e sforzo da formule aperte tarate sui punteggi WHOOP (whoop-formulas, MIT). Più vicine a WHOOP sulla persona su cui sono state tarate, non dimostrate più precise. Lo sforzo resta su 0-100. Disattivandolo tornano i punteggi abituali."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

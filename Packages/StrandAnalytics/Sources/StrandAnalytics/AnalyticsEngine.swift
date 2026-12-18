@@ -564,7 +564,9 @@ public enum AnalyticsEngine {
                                   workoutPeakMET: Double? = nil,
                                   method: SleepStager.Method? = nil,
                                   // Which recipe stages a V2-family night (Lab); `.standard` is `SleepStagerV2`.
-                                  stagingRecipe: SleepStager.StagingRecipe = .standard) -> DayResult {
+                                  stagingRecipe: SleepStager.StagingRecipe = .standard,
+                                  // Settings → "WHOOP-style scores": Effort from `WhoopStyleScores.strain`.
+                                  whoopStyleStrain: Bool = false) -> DayResult {
         let method = method ?? (useSleepStagerV2 ? .v2 : .v1)
 
         // Precompute the day's UTC bounds ONCE (#996). `dayString(ts, offsetSec:)` formats the UTC
@@ -1050,9 +1052,15 @@ public enum AnalyticsEngine {
         // `workout detect` and `sleep-detect` lines beside it already use.
         // Scored after the workouts are known: the day is never below the strongest of them (#2438).
         let effortSpans = Self.effortSpans(workouts: workoutSpans, detected: workouts, dismissed: dismissedBouts)
-        let strain = StrainScorer.strain(beatGated.hr, maxHR: effMaxHR, restingHR: restForStrain,
-                                         lowIntensity: .day(workouts: effortSpans), strengthLoad: strengthLoad,
-                                         diag: strainDiag, day: day)
+        let forgeStrain = StrainScorer.strain(beatGated.hr, maxHR: effMaxHR, restingHR: restForStrain,
+                                              lowIntensity: .day(workouts: effortSpans), strengthLoad: strengthLoad,
+                                              diag: strainDiag, day: day)
+        // Settings → "WHOOP-style scores": the whoop-formulas strain curve on the same beat-gated heart rate and
+        // resting heart rate, on Effort's 0-100 scale. Forge's own Effort stands when there is too little heart rate.
+        let strain: Double? = whoopStyleStrain
+            ? (WhoopStyleScores.strain(samples: beatGated.hr.map { (ts: $0.ts, bpm: Double($0.bpm)) },
+                                       rest: restForStrain, hrMax: effMaxHR).map(WhoopStyleScores.effortScale) ?? forgeStrain)
+            : forgeStrain
         // #2438 step 0 asks two things of a contributed log: whether the day was scored against the
         // user's own setting or against the age formula, and how far the day's own heart rate ran above
         // that. The `effort score` line above answers neither — it collapses override and Tanaka into

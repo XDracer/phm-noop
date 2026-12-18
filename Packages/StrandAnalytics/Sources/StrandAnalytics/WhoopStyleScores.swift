@@ -119,6 +119,22 @@ public enum WhoopStyleScores {
         return max(0, min(21, K.strainFloor + K.strainLogFactor * log1p(K.strainLoadFactor * load)))
     }
 
+    /// Strain (0-21) from timestamped samples (unix seconds), each weighted by the time to the next one, capped at
+    /// `maxGapSec` so time off the wrist adds nothing. The same per-minute load as `strain(hr:minutes:rest:hrMax:)`.
+    public static func strain(samples: [(ts: Int, bpm: Double)], rest: Double, hrMax: Double?,
+                              maxGapSec: Int = 10) -> Double? {
+        guard samples.count > 1 else { return nil }
+        var load = 0.0
+        for i in 0..<(samples.count - 1) {
+            let dt = min(max(samples[i + 1].ts - samples[i].ts, 0), maxGapSec)
+            guard dt > 0 else { continue }
+            let x = max(-0.29, min(1.1, reserve(samples[i].bpm, rest: rest, hrMax: hrMax)))
+            let counts = 1 / (1 + exp(-max(-50, min(50, (x - K.strainThreshold) / K.strainSoftness))))
+            load += exp(K.strainSteepness * (x - 0.5)) * counts * Double(dt) / 60
+        }
+        return max(0, min(21, K.strainFloor + K.strainLogFactor * log1p(K.strainLoadFactor * load)))
+    }
+
     /// Where HR zones 1-5 start, in bpm: 40/60/70/80/90 % of heart-rate reserve.
     public static func zoneStarts(rest: Double, hrMax: Double) -> [Double] {
         K.zoneEdges.map { rest + $0 * (hrMax - rest) }

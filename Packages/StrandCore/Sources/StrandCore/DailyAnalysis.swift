@@ -1465,6 +1465,7 @@ public final class DailyAnalysis {
     /// every day so switching it stages the history again. The standard recipe keeps the field as it was.
     public nonisolated static func sleepMethodSignatureField(_ settings: AnalysisSettings) -> String {
         "sleepMethod=\(settings.sleepStagerMethod.rawValue)\(settings.sleepStagingRecipe.signatureSuffix)"
+            + (settings.whoopStyleScores ? "+whoopStyle" : "")
     }
 
     /// The body mass to score each day with: the wearer's weight AS OF that day, resolved causally from
@@ -2775,7 +2776,8 @@ public final class DailyAnalysis {
                                                      workoutPeakMET: EnergyModelRefresh.peakMET(
                                                         on: day, in: workoutPeakByDay),
                                                      method: settings.sleepStagerMethod,
-                                                     stagingRecipe: settings.sleepStagingRecipe)
+                                                     stagingRecipe: settings.sleepStagingRecipe,
+                                                     whoopStyleStrain: settings.whoopStyleScores)
                 await Task.yield()
                 // #195: whole-night HRV cleaning-pipeline summary for the always-on strap log, so a "reads ~2x
                 // too high" report is triageable without the HRV test mode: RMSSD vs SDNN (rmssd >> sdnn =
@@ -3643,6 +3645,13 @@ public final class DailyAnalysis {
             let dayRest = restInputs(daily.day)
             daily = Self.recomputeRecoveryDaily(daily, nightlySkinTempC: night.nightlySkin ?? daily.skinTempC,
                                                baselines: baselines2, restInputs: dayRest)
+            // Settings → "WHOOP-style scores": recovery from the whoop-formulas model, over the same HRV history the
+            // Charge baseline folds (the nights before this day), and a WHOOP-style sleep performance of the night.
+            if settings.whoopStyleScores {
+                daily = daily.with(recovery: Self.whoopStyleRecovery(daily, pastHRV: chargeBaselines(forDay: daily.day).hrv.values.compactMap { $0 },
+                                                                     restInputs: dayRest),
+                                   skinTempDevC: daily.skinTempDevC, skinTempC: daily.skinTempC)
+            }
             let recovery = daily.recovery
             // Charge term-breakdown trace (Group G): only when the Recovery test mode is on. Emits which
             // term moved Charge and which was nil and forced the renorm, tagged `.recovery`. The trace's
@@ -4849,6 +4858,20 @@ public final class DailyAnalysis {
             points.append(MetricPoint(day: day, key: "sleep_consistency", value: consistency * 100.0))
         }
         return points
+    }
+
+    /// Recovery from `WhoopStyleScores` for one stored day: tonight's HRV against `pastHRV` (oldest first), with a
+    /// WHOOP-style sleep performance from the night's asleep minutes, efficiency, Forge's sleep need and consistency.
+    /// nil without HRV, without a night, or with fewer than ten earlier nights of HRV.
+    nonisolated static func whoopStyleRecovery(_ daily: DailyMetric, pastHRV: [Double],
+                                               restInputs: AnalyticsEngine.Rest.Inputs) -> Double? {
+        guard let hrv = daily.avgHrv, let asleep = daily.totalSleepMin, asleep > 0 else { return nil }
+        let consistency = restInputs.consistency.map { $0 * 100 }
+        let efficiency = (daily.efficiency ?? 0.9) * 100
+        let sleepPerf = WhoopStyleScores.sleepPerformance(asleepMin: asleep, needMin: restInputs.needHours * 60,
+                                                          consistency: consistency, efficiencyPct: efficiency)
+        return WhoopStyleScores.recovery(hrv: hrv, sleepPerformance: sleepPerf, pastHRV: pastHRV,
+                                         consistency: consistency)
     }
 
     /// Pass 1 has no seeded skin baseline. Attach the deviation before scoring so the score,
