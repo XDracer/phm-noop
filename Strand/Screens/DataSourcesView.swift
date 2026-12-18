@@ -45,6 +45,10 @@ struct DataSourcesView: View {
     @State private var wearableImporting = false
     @State private var wearableSummary: String?
     @State private var wearableFailed = false
+    // Zepp / Zepp Life scale export (PHM): weigh-ins and body fat into the body series.
+    @State private var zeppImporting = false
+    @State private var zeppSummary: String?
+    @State private var zeppFailed = false
     #if OURA_CLOUD_IMPORT
     // Oura history import (compiled in ONLY with OURA_CLOUD_IMPORT): a one-time, user-initiated,
     // foreground OAuth + backfill of the user's own history over the Oura API, as an alternative to
@@ -86,6 +90,7 @@ struct DataSourcesView: View {
                 whoopCard.staggeredAppear(index: 0)
                 appleHealthCard.staggeredAppear(index: 1)
                 xiaomiCard.staggeredAppear(index: 2)
+                zeppCard.staggeredAppear(index: 2)
                 nutritionCard.staggeredAppear(index: 3)
                 hevyCard.staggeredAppear(index: 4)
                 liftingCard.staggeredAppear(index: 5)
@@ -221,6 +226,61 @@ struct DataSourcesView: View {
                 Text(s).font(StrandFont.subhead)
                     .foregroundStyle(model.xiaomiImportFailed ? StrandPalette.statusWarningForeground : StrandPalette.statusPositive)
             }
+        }
+    }
+
+    private var zeppCard: some View {
+        card(title: String(localized: "Zepp scale (Amazfit / Mi)"), icon: "scalemass",
+             tint: StrandPalette.metricAmber,
+             subtitle: String(localized: "Import every weigh-in and body-fat reading from a Zepp or Zepp Life export. In Zepp: Profile → Settings → Export data. The zip it sends is password-protected: unzip it with the password Zepp shows, then choose the BODY .csv here. Importing the same file twice adds nothing.")) {
+            HStack(spacing: NoopMetrics.space3) {
+                Button { presentImporter(.zepp) } label: {
+                    Label(zeppImporting ? "Importing…" : "Choose Zepp export…", systemImage: "tray.and.arrow.down")
+                }
+                .buttonStyle(NoopButtonStyle(importButtonKind))
+                .disabled(model.hasActiveImport || zeppImporting || nutritionImporting || liftingImporting || activityFileImporting)
+                if zeppImporting { ProgressView().controlSize(.small) }
+            }
+            if let s = zeppSummary {
+                Text(s).font(StrandFont.subhead)
+                    .foregroundStyle(zeppFailed ? StrandPalette.statusWarningForeground : StrandPalette.statusPositive)
+            }
+        }
+    }
+
+    private func importZepp(url: URL) {
+        zeppImporting = true
+        zeppSummary = nil
+        zeppFailed = false
+        Task {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            do {
+                let parsed = try await Task.detached(priority: .userInitiated) { try ZeppScaleImporter.parse(url: url) }.value
+                let outcome = try await repo.importZeppWeighIns(parsed.weighIns)
+                var msg = String(localized: "Imported \(outcome.weights) weigh-ins")
+                if outcome.bodyFat > 0 { msg += " · " + String(localized: "\(outcome.bodyFat) body-fat readings") }
+                if let a = parsed.earliest, let b = parsed.latest {
+                    msg += " · \(a.formatted(date: .abbreviated, time: .omitted))-\(b.formatted(date: .abbreviated, time: .omitted))"
+                }
+                zeppSummary = msg
+                zeppFailed = false
+                logImport("Zepp scale: \(outcome.weights) weigh-ins, \(outcome.bodyFat) body fat, \(parsed.skippedRows) rejected")
+            } catch let error as ZeppScaleImportError {
+                switch error {
+                case .unreadableZip:
+                    zeppSummary = String(localized: "This zip can't be opened. Zepp locks its export with a password: unzip it first (the password is in the Zepp app), then choose the BODY .csv.")
+                case .noBodyFile:
+                    zeppSummary = String(localized: "No weigh-ins found. Choose the BODY .csv from the Zepp export.")
+                }
+                zeppFailed = true
+                logImport("Zepp scale: \(error)")
+            } catch {
+                zeppSummary = String(localized: "Import failed: \(error.localizedDescription)")
+                zeppFailed = true
+                logImport("Zepp scale failed: \(error.localizedDescription)")
+            }
+            zeppImporting = false
         }
     }
 
@@ -515,6 +575,8 @@ struct DataSourcesView: View {
             model.importXiaomi(url: url)
         case .nutrition:
             importNutrition(url: url)
+        case .zepp:
+            importZepp(url: url)
         case .lifting:
             importLifting(url: url)
         case .activityFile:
@@ -894,6 +956,7 @@ struct DataSourcesView: View {
         case whoop
         case appleHealth
         case xiaomi
+        case zepp
         case nutrition
         case lifting
         case activityFile
@@ -928,6 +991,9 @@ struct DataSourcesView: View {
                 #endif
             case .nutrition:
                 return [.commaSeparatedText, .plainText]
+            case .zepp:
+                // The unzipped BODY .csv (some share sheets type it as text), or a plain zip of the export.
+                return [.commaSeparatedText, .plainText, .zip, .data]
             case .lifting:
                 // Hevy exports .csv, Liftosaur exports .json — accept both (plus plain text, since some
                 // share sheets type a .csv as text/plain). The importer sniffs the actual format.
