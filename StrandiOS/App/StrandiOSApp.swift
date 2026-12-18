@@ -586,7 +586,14 @@ struct StrandiOSApp: App {
         // HealthKitBridge.sync guards on `auth == .authorized`, so the scenePhase trigger stays a
         // safe no-op until the user opts in.
         .onChange(of: scenePhase, initial: true) { _, phase in
-            if phase == .background { model.saveStressState() }
+            if phase == .background {
+                model.saveStressState()
+                // PHM: a restored backup only loads in a fresh process (the open store still points
+                // at the replaced file). "Close and reopen" is what people do, but iOS keeps the app
+                // alive in the background, so reopening showed the OLD, empty data. End the process
+                // here so the next open is a real launch on the restored store.
+                if LiveStoreReplacement.happened { exit(0) }
+            }
             if phase == .active {
                 model.traceAppState("foreground")
                 // The weight widgets' dates count down and a weigh-in may have arrived from Apple Health.

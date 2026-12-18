@@ -58,6 +58,10 @@ struct BackupSyncView: View {
         }
         // Result of a backup or a restore.
         .alert(alertTitle, isPresented: $showAlert) {
+            if LiveStoreReplacement.happened {
+                // PHM: one tap to load the restored data (the app closes; reopen it from the Home Screen).
+                Button(String(localized: "Close NOOP now")) { exit(0) }
+            }
             Button("OK", role: .cancel) {}
         } message: { Text(alertMessage) }
         .task { reloadList() }

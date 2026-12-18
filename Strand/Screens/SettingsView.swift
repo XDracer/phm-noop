@@ -427,6 +427,10 @@ struct SettingsPageContent: View, Equatable {
             settingsSubpageContent(route)
         }
         .alert(backupAlertTitle, isPresented: $showBackupAlert) {
+            if LiveStoreReplacement.happened {
+                // PHM: one tap to load the restored data (the app closes; reopen it from the Home Screen).
+                Button(String(localized: "Close NOOP now")) { exit(0) }
+            }
             Button("OK", role: .cancel) { }
         } message: {
             Text(backupAlertMessage)
