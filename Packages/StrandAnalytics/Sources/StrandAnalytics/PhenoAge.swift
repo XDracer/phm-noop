@@ -120,4 +120,20 @@ public enum PhenoAge {
         }
         return nil
     }
+
+    /// Builds the inputs from the latest reading of each marker (value plus the unit it was logged in).
+    /// `missing` lists the marker keys that are absent or in a unit that cannot be converted, in `markerKeys` order.
+    public static func inputs(latest: [String: (value: Double, unit: String)],
+                              ageYears: Double) -> (inputs: Inputs?, missing: [String]) {
+        var v: [String: Double] = [:]
+        var missing: [String] = []
+        for key in markerKeys {
+            if let r = latest[key], let c = canonical(r.value, key: key, unit: r.unit) { v[key] = c } else { missing.append(key) }
+        }
+        guard missing.isEmpty else { return (nil, missing) }
+        return (Inputs(albuminGL: v["albumin"]!, creatinineUmolL: v["creatinine"]!, glucoseMmolL: v["fasting_glucose"]!,
+                       crpMgL: v["crp"]!, lymphocytePercent: v["lymphocyte_pct"]!, mcvFL: v["mcv"]!,
+                       rdwPercent: v["rdw"]!, alkalinePhosphataseUL: v["alp"]!, wbc10e9L: v["wbc"]!,
+                       ageYears: ageYears), [])
+    }
 }

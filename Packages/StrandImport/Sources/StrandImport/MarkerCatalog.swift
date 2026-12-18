@@ -103,6 +103,13 @@ public enum MarkerCatalog {
         // Electrolytes
         .init(key: "sodium", displayName: "Sodium", category: .bloodPanel, canonicalUnit: "mmol/L", decimals: 0, referenceTextHint: fromReport),
         .init(key: "potassium", displayName: "Potassium", category: .bloodPanel, canonicalUnit: "mmol/L", decimals: 1, referenceTextHint: fromReport),
+        // Blood count and the rest of the blood-age panel (Levine PhenoAge, see StrandAnalytics.PhenoAge)
+        .init(key: "albumin", displayName: "Albumin", category: .bloodPanel, canonicalUnit: "g/L", decimals: 0, referenceTextHint: fromReport),
+        .init(key: "alp", displayName: "Alkaline phosphatase (ALP)", category: .bloodPanel, canonicalUnit: "U/L", decimals: 0, referenceTextHint: fromReport),
+        .init(key: "wbc", displayName: "White blood cells", category: .bloodPanel, canonicalUnit: "10^9/L", decimals: 1, referenceTextHint: fromReport),
+        .init(key: "lymphocyte_pct", displayName: "Lymphocytes (%)", category: .bloodPanel, canonicalUnit: "%", decimals: 0, referenceTextHint: fromReport),
+        .init(key: "mcv", displayName: "Mean cell volume (MCV)", category: .bloodPanel, canonicalUnit: "fL", decimals: 0, referenceTextHint: fromReport),
+        .init(key: "rdw", displayName: "Red cell distribution width (RDW)", category: .bloodPanel, canonicalUnit: "%", decimals: 1, referenceTextHint: fromReport),
         // Blood pressure (the paired marker — see LabBookProjection.bpSystolicKey/bpDiastolicKey)
         .init(key: "bp_systolic", displayName: "Blood pressure (systolic)", category: .bloodPressure, canonicalUnit: "mmHg", decimals: 0, referenceTextHint: fromReport),
         .init(key: "bp_diastolic", displayName: "Blood pressure (diastolic)", category: .bloodPressure, canonicalUnit: "mmHg", decimals: 0, referenceTextHint: fromReport),

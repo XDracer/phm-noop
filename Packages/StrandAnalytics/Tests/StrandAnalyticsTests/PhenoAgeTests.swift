@@ -42,4 +42,21 @@ final class PhenoAgeTests: XCTestCase {
         XCTAssertEqual(PhenoAge.canonical(6200, key: "wbc", unit: "/µL")!, 6.2, accuracy: 1e-9)
         XCTAssertNil(PhenoAge.canonical(1, key: "albumin", unit: "furlongs"))
     }
+
+    func testInputsFromLatestReadingsConvertUnitsAndReportMissing() {
+        var latest: [String: (value: Double, unit: String)] = [
+            "albumin": (4.4, "g/dL"), "creatinine": (0.9, "mg/dL"), "fasting_glucose": (90, "mg/dL"),
+            "crp": (1.0, "mg/L"), "lymphocyte_pct": (30, "%"), "mcv": (90, "fL"), "rdw": (13, "%"),
+            "alp": (70, "U/L"),
+        ]
+        let partial = PhenoAge.inputs(latest: latest, ageYears: 40)
+        XCTAssertNil(partial.inputs)
+        XCTAssertEqual(partial.missing, ["wbc"])
+        latest["wbc"] = (6000, "/µL")
+        let full = PhenoAge.inputs(latest: latest, ageYears: 40)
+        XCTAssertEqual(full.missing, [])
+        XCTAssertEqual(full.inputs?.albuminGL ?? 0, 44, accuracy: 1e-9)
+        XCTAssertEqual(full.inputs?.wbc10e9L ?? 0, 6, accuracy: 1e-9)
+        XCTAssertNotNil(full.inputs.flatMap(PhenoAge.evaluate))
+    }
 }

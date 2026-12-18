@@ -32,6 +32,7 @@ import WhoopStore
 struct LabBookView: View {
     @EnvironmentObject var repo: Repository
     @EnvironmentObject var live: LiveState
+    @EnvironmentObject private var profile: ProfileStore
 
     /// All readings, grouped + ordered for display. Loaded off the store on appear/refresh.
     @State private var markers: [LabMarkerRow] = []
@@ -84,6 +85,7 @@ struct LabBookView: View {
                 } else if markers.isEmpty {
                     emptyState
                 } else {
+                    bloodAgeCard
                     ForEach(orderedCategories, id: \.self) { category in
                         if NoopVisualStyle.skin == .forge {
                             forgeCategory(category)
@@ -763,6 +765,48 @@ struct LabBookView: View {
     private func lastTakenCaption(_ row: LabMarkerRow?) -> String {
         guard let row else { return String(localized: "no readings yet") }
         return String(localized: "last taken \(Self.localDay(epoch: row.takenAt))")
+    }
+
+    // MARK: - Blood age (from Aura)
+
+    /// Levine's Phenotypic Age from the latest reading of its nine markers, shown once at least three are
+    /// logged: the age when all are there, otherwise which ones are still missing. An orientation figure.
+    @ViewBuilder private var bloodAgeCard: some View {
+        let latest: [String: (value: Double, unit: String)] = PhenoAge.markerKeys.reduce(into: [:]) { out, key in
+            if let row = readings(for: key).last(where: { $0.value != nil }), let v = row.value { out[key] = (v, row.unit) }
+        }
+        if latest.count >= 3 {
+            let built = PhenoAge.inputs(latest: latest, ageYears: Double(profile.age))
+            NoopCard {
+                VStack(alignment: .leading, spacing: NoopMetrics.space2) {
+                    Text("Blood age").font(StrandFont.headline).foregroundStyle(StrandPalette.textPrimary)
+                    if let inputs = built.inputs, let result = PhenoAge.evaluate(inputs) {
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text(result.phenoAge.formatted(.number.precision(.fractionLength(1))))
+                                .font(StrandFont.rounded(40, weight: .bold).monospacedDigit())
+                                .foregroundStyle(StrandPalette.textPrimary)
+                            Text("years").font(StrandFont.subhead).foregroundStyle(StrandPalette.textSecondary)
+                        }
+                        let gap = abs(result.difference).formatted(.number.precision(.fractionLength(1)))
+                        Text(result.difference <= 0 ? "\(gap) years younger than your age (\(profile.age))"
+                                                    : "\(gap) years older than your age (\(profile.age))")
+                            .font(StrandFont.subhead)
+                            .foregroundStyle(result.difference <= 0 ? StrandPalette.statusPositive : StrandPalette.statusWarningForeground)
+                    } else {
+                        let names = built.missing.map { String(localized: String.LocalizationValue(displayName(for: $0))) }
+                        Text("Add these to see your blood age: \(names.joined(separator: ", "))")
+                            .font(StrandFont.subhead)
+                            .foregroundStyle(StrandPalette.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text("Levine PhenoAge, from the latest reading of nine routine blood markers. For orientation, not a diagnosis.")
+                        .font(StrandFont.caption)
+                        .foregroundStyle(StrandPalette.textTertiary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
     }
 
     private var detailBinding: Binding<MarkerKeyID?> {
