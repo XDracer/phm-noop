@@ -33,13 +33,20 @@ struct ForgeEffortDetailView: View {
                 ForgeDetailHeader(overline: String(localized: "Today"), title: DomainTheme.effort.productName,
                                   scrolledPast: $scrolledPast)
                 VStack(spacing: 10) {
-                    OrganicScoreHeroClock(dataReady: true) { frame in
-                        ScoreRing(
-                            model: OrganicScoreVisualModel.resolve(metric: .effort, value: shown,
-                                                                   scaleMaximum: effortScale == .whoop ? 21 : 100),
-                            tint: StrandPalette.organicEffort, score: shown,
-                            decimals: effortScale == .whoop ? 1 : 0, frame: frame, diameter: 170, hitDiameter: 170)
-                            .frame(width: 170, height: 170)
+                    if ProLook.isOn {
+                        ProScoreRing(fraction: shown.map { $0 / (effortScale == .whoop ? 21 : 100) },
+                                     tint: ForgeColor.dyn(0x008ADF, 0x008ADF),
+                                     figure: shown.map { ProLook.figure($0, decimals: effortScale == .whoop ? 1 : 0) },
+                                     unit: nil, diameter: ProLook.detailRing)
+                    } else {
+                        OrganicScoreHeroClock(dataReady: true) { frame in
+                            ScoreRing(
+                                model: OrganicScoreVisualModel.resolve(metric: .effort, value: shown,
+                                                                       scaleMaximum: effortScale == .whoop ? 21 : 100),
+                                tint: StrandPalette.organicEffort, score: shown,
+                                decimals: effortScale == .whoop ? 1 : 0, frame: frame, diameter: 170, hitDiameter: 170)
+                                .frame(width: 170, height: 170)
+                        }
                     }
                     ForgeScoreCaption(name: DomainTheme.effort.productName, tint: ForgeColor.effortInk,
                                       detail: target.map {
@@ -156,12 +163,18 @@ struct ForgeRestDetailView: View {
                 ForgeDetailHeader(overline: String(localized: "Last night"), title: DomainTheme.rest.productName,
                                   scrolledPast: $scrolledPast)
                 VStack(spacing: 10) {
-                    OrganicScoreHeroClock(dataReady: true) { frame in
-                        ScoreRing(
-                            model: OrganicScoreVisualModel.resolve(metric: .rest, value: rest, scaleMaximum: 100),
-                            tint: StrandPalette.organicRest, score: rest, decimals: 0, frame: frame,
-                            diameter: 170, hitDiameter: 170)
-                            .frame(width: 170, height: 170)
+                    if ProLook.isOn {
+                        ProScoreRing(fraction: rest.map { $0 / 100 }, tint: ForgeColor.dyn(0x7FA6BF, 0x7FA6BF),
+                                     figure: rest.map { ProLook.figure($0, decimals: 0) }, unit: "%",
+                                     diameter: ProLook.detailRing)
+                    } else {
+                        OrganicScoreHeroClock(dataReady: true) { frame in
+                            ScoreRing(
+                                model: OrganicScoreVisualModel.resolve(metric: .rest, value: rest, scaleMaximum: 100),
+                                tint: StrandPalette.organicRest, score: rest, decimals: 0, frame: frame,
+                                diameter: 170, hitDiameter: 170)
+                                .frame(width: 170, height: 170)
+                        }
                     }
                     ForgeScoreCaption(name: DomainTheme.rest.productName, tint: ForgeColor.restInk,
                                       detail: rest.map { ForgeToday.restWord($0).lowercased(with: AppLanguage.activeLocale) })
@@ -427,8 +440,15 @@ struct ForgeDetailHeader: View {
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(ForgeFont.largeTitle).foregroundStyle(ForgeColor.text)
-                    .accessibilityAddTraits(.isHeader)
+                Group {
+                    if ProLook.isOn {
+                        Text(title).font(.system(size: 24, weight: .heavy)).tracking(1.5).textCase(.uppercase)
+                    } else {
+                        Text(title).font(ForgeFont.largeTitle)
+                    }
+                }
+                .foregroundStyle(ForgeColor.text)
+                .accessibilityAddTraits(.isHeader)
                 // Which day the page is about, in sentence case under the title: tracked capitals above
                 // it read as a label from another app.
                 if let overline {
@@ -464,10 +484,18 @@ struct ForgeScoreCaption: View {
     /// the score's colour; the name stands in only while there is no verdict yet.
     var body: some View {
         let verdict = detail.map { $0.prefix(1).uppercased(with: AppLanguage.activeLocale) + $0.dropFirst() }
-        Text(verdict ?? name)
-            .font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(tint)
-            .legibleOnPhoto()
-            .accessibilityLabel(Text(verbatim: verdict.map { "\(name), \($0)" } ?? name))
+        Group {
+            if ProLook.isOn {
+                // PHM: the verdict in tracked capitals under the dial ("MODÉRÉ").
+                Text(verbatim: (verdict ?? name).uppercased(with: AppLanguage.activeLocale))
+                    .font(.system(size: 15, weight: .bold)).tracking(2).foregroundStyle(tint)
+            } else {
+                Text(verdict ?? name)
+                    .font(.system(.title3, design: .rounded, weight: .semibold)).foregroundStyle(tint)
+            }
+        }
+        .legibleOnPhoto()
+        .accessibilityLabel(Text(verbatim: verdict.map { "\(name), \($0)" } ?? name))
     }
 }
 
@@ -485,7 +513,14 @@ struct ForgeWhyRow: View {
 
     // Driver labels come from the analytics package in English; the catalog carries their translations.
     private var labelText: some View {
-        Text(LocalizedStringKey(label)).font(.system(.subheadline, weight: .semibold)).foregroundStyle(ForgeColor.text)
+        Group {
+            if ProLook.isOn {
+                Text(LocalizedStringKey(label)).font(.system(size: 12, weight: .bold)).tracking(1.3).textCase(.uppercase)
+            } else {
+                Text(LocalizedStringKey(label)).font(.system(.subheadline, weight: .semibold))
+            }
+        }
+        .foregroundStyle(ForgeColor.text)
     }
 
     private var valueText: some View {

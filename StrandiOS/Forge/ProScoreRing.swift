@@ -16,13 +16,17 @@ struct ProScoreRing: View {
 
     static let track = Color(red: 0x2B / 255, green: 0x34 / 255, blue: 0x3A / 255)
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// 0 → 1 as the arc sweeps in on first appearance (PHM fills its dials from the top).
+    @State private var sweep: Double = 0
+
     var body: some View {
         let line = max(5, diameter * 0.065)
         ZStack {
             Circle().stroke(Self.track, lineWidth: line)
             if let fraction {
                 Circle()
-                    .trim(from: 0, to: max(0.002, min(1, fraction)))
+                    .trim(from: 0, to: max(0.002, min(1, fraction)) * sweep)
                     .stroke(tint, style: StrokeStyle(lineWidth: line, lineCap: .round))
                     .rotationEffect(.degrees(-90))
             }
@@ -42,6 +46,12 @@ struct ProScoreRing: View {
         }
         .frame(width: diameter, height: diameter)
         .accessibilityHidden(true)
+        .onAppear {
+            guard sweep < 1 else { return }
+            if reduceMotion { sweep = 1 } else {
+                withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.9)) { sweep = 1 }
+            }
+        }
     }
 }
 
@@ -62,4 +72,10 @@ struct ProCapsLabel: View {
 enum ProLook {
     /// Whether the Night look's sports-tracker layout is on.
     static var isOn: Bool { DinNumerals.enabled }
+    /// The big dial of a score page.
+    static let detailRing: CGFloat = 200
+
+    static func figure(_ value: Double, decimals: Int) -> String {
+        value.formatted(.number.precision(.fractionLength(decimals)).locale(AppLanguage.activeLocale))
+    }
 }

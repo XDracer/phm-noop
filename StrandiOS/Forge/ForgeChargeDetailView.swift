@@ -147,14 +147,22 @@ struct ForgeChargeDetailView: View {
                 ForgeDetailHeader(overline: display.carriedCaption ?? String(localized: "Last night"),
                                   title: DomainTheme.charge.productName, scrolledPast: $scrolledPast)
                 VStack(spacing: 10) {
-                    OrganicScoreHeroClock(dataReady: true) { frame in
-                        ScoreRing(
-                            model: OrganicScoreVisualModel.resolve(metric: .charge, value: pct, scaleMaximum: 100),
-                            tint: pct.map { _ in StrandPalette.chargeColor } ?? StrandPalette.organicMissing,
-                            score: pct, decimals: 0, frame: frame, diameter: 170, hitDiameter: 170, namesBand: false)
-                            .frame(width: 170, height: 170)
+                    if ProLook.isOn {
+                        ProScoreRing(fraction: pct.map { $0 / 100 },
+                                     tint: pct.map { StrandPalette.chargeBandColor(ChargeBand.of(score: $0)) } ?? .gray,
+                                     figure: pct.map { ProLook.figure($0, decimals: 0) }, unit: "%",
+                                     diameter: ProLook.detailRing)
+                    } else {
+                        OrganicScoreHeroClock(dataReady: true) { frame in
+                            ScoreRing(
+                                model: OrganicScoreVisualModel.resolve(metric: .charge, value: pct, scaleMaximum: 100),
+                                tint: pct.map { _ in StrandPalette.chargeColor } ?? StrandPalette.organicMissing,
+                                score: pct, decimals: 0, frame: frame, diameter: 170, hitDiameter: 170, namesBand: false)
+                                .frame(width: 170, height: 170)
+                        }
                     }
-                    ForgeScoreCaption(name: DomainTheme.charge.productName, tint: ForgeColor.chargeInk,
+                    ForgeScoreCaption(name: DomainTheme.charge.productName,
+                                      tint: ProLook.isOn ? (pct.map { StrandPalette.chargeBandColor(ChargeBand.of(score: $0)) } ?? ForgeColor.chargeInk) : ForgeColor.chargeInk,
                                       detail: pct.map { ChargeBand.of(score: $0).word.lowercased(with: AppLanguage.activeLocale) })
                     // Only today's own Charge sets today's target; a carried one names its night in the overline.
                     if display.carriedCaption == nil,
