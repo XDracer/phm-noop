@@ -1426,6 +1426,12 @@ public enum AnalyticsEngine {
         /// Build the composite. `tstSeconds` = total sleep time, `restorativeSeconds` = deep+REM
         /// seconds, `deepSeconds` = deep-stage seconds (nil → no deep-adequacy adjustment, pooled
         /// behaviour). Returns a value in [0,100].
+        /// Settings → "WHOOP-style scores": every Rest readout comes from `WhoopStyleScores.sleepPerformance`
+        /// (asleep against need, efficiency, consistency). Set by the app from the switch, before a pass and on a flip.
+        /// One process-wide flag rather than a parameter so the screens that rebuild Rest from a stored day all
+        /// follow it; it is only ever written from the main thread, and a pass reads it once per night.
+        nonisolated(unsafe) public static var whoopStyle = false
+
         public static func composite(tstSeconds: Double,
                                      inBedSeconds: Double,
                                      efficiency: Double,
@@ -1434,6 +1440,12 @@ public enum AnalyticsEngine {
                                      consistency: Double?,
                                      deepSeconds: Double? = nil) -> Double {
             func clamp01(_ x: Double) -> Double { max(0.0, min(1.0, x)) }
+            if whoopStyle {
+                let sp = WhoopStyleScores.sleepPerformance(asleepMin: tstSeconds / 60, needMin: max(needHours, 0.1) * 60,
+                                                           consistency: consistency.map { $0 * 100 },
+                                                           efficiencyPct: efficiency * 100)
+                return (sp * 100).rounded() / 100
+            }
 
             let needSeconds = max(needHours, 0.1) * 3600.0
             let durationScore = clamp01(tstSeconds / needSeconds)

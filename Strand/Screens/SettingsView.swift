@@ -859,7 +859,7 @@ struct SettingsPageContent: View, Equatable {
         VStack(alignment: .leading, spacing: NoopMetrics.sectionSpacing) {
             SettingsListGroup(note: Text("Unfinished features. Off by default; turn one off again any time.")) {
                 labToggle("w.circle.fill", "WHOOP-style scores", isOn: $whoopStyleScoresEnabled,
-                          blurb: "Recovery and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores.")
+                          blurb: "Recovery, Rest and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores.")
                     .onChangeCompat(of: whoopStyleScoresEnabled) { _ in whoopStyleScoresChanged() }
                 labToggle("brain.head.profile", "Personal stress baseline", isOn: $stressPersonalBaselineEnabled,
                           blurb: "Compares your hourly stress with how your days usually run, instead of with the calm hours of the same day. Needs a few worn days. Tuned on one person so far. Never feeds recovery or illness scores.")
@@ -912,6 +912,7 @@ struct SettingsPageContent: View, Equatable {
     /// One Lab feature in the new design: one row, its explanation behind the info symbol.
     /// Every day is re-keyed by the switch (`sleepMethodSignatureField`), so the whole history is scored again.
     private func whoopStyleScoresChanged() {
+        AnalyticsEngine.Rest.whoopStyle = whoopStyleScoresEnabled
         Task {
             await model.intelligence.reanalyzeHistoryReusingUnchangedDays(triggerLabel: "whoop-style-scores")
             await model.repo.refresh()
@@ -985,7 +986,7 @@ struct SettingsPageContent: View, Equatable {
                 .toggleStyle(.switch)
                 .tint(StrandPalette.accent)
                 .onChangeCompat(of: whoopStyleScoresEnabled) { _ in whoopStyleScoresChanged() }
-                Text("Recovery and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores.")
+                Text("Recovery, Rest and Effort from open formulas fitted to WHOOP's scores (whoop-formulas, MIT). Closer to WHOOP on the one person they were fitted on, not proven more accurate. Effort stays on its 0-100 scale. Turning it off brings back the usual scores.")
                     .settingsCaption()
 
                 // MARK: Strength share of Effort (#2438). Off by default.

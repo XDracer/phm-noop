@@ -21,10 +21,12 @@ final class AppAnalysisHost: AnalysisHost {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        AnalyticsEngine.Rest.whoopStyle = defaults.bool(forKey: PuffinExperiment.whoopStyleScoresKey)
     }
 
     func analysisSettings() -> AnalysisSettings {
-        AnalysisSettings(
+        AnalyticsEngine.Rest.whoopStyle = defaults.bool(forKey: PuffinExperiment.whoopStyleScoresKey)
+        return AnalysisSettings(
             spo2CandidateDisplay: PuffinExperiment.spo2CandidateDisplayEnabled,
             sleepStagerV2: PuffinExperiment.experimentalSleepV2Enabled,
             motionAwareWake: PuffinExperiment.motionAwareWakeEnabled,
