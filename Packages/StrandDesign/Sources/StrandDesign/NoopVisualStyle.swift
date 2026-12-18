@@ -113,14 +113,15 @@ public enum NoopVisualStyle {
                              inset: pair("#F1E4CF", "#2A2119"), border: pair("#A8957C", "#5A4A3A"),
                              borderHighlight: pair("#FFFFFF", "#5A4A3A"), divider: pair("#A8957C", "#5A4A3A"),
                              accent: pair("#B8501A", "#F0924A"), onAccent: pair("#FFFFFF", "#2A1405"))
-            // Night (PHM): a true-black canvas with graphite cards, the data in bright colours on top. Always shown
-            // dark (StrandiOSApp forces the scheme); the light values only keep the contrast floors honest.
+            // Night (PHM): the sports-tracker slate. A blue-black canvas (#101418) under slate cards (#29363E,
+            // raised #34434B) with a hairline rim, the data in bright colour on top. Always shown dark
+            // (StrandiOSApp forces the scheme); the light values only keep the contrast floors honest.
             case .night:
-                return .init(canvas: pair("#F2F2F7", "#000000"), surface: pair("#FFFFFF", "#121417"),
-                             surfaceTop: pair("#FFFFFF", "#16191C"), surfaceBottom: pair("#FBFBFD", "#0E1012"),
-                             inset: pair("#E9E9EE", "#1C2024"), border: pair("#AEAEB2", "#4A5058"),
-                             borderHighlight: pair("#FFFFFF", "#3A4047"), divider: pair("#AEAEB2", "#2C3137"),
-                             accent: pair("#0066B8", "#3DB8FF"), onAccent: pair("#FFFFFF", "#00131F"))
+                return .init(canvas: pair("#F2F2F7", "#101418"), surface: pair("#FFFFFF", "#232E35"),
+                             surfaceTop: pair("#FFFFFF", "#29363E"), surfaceBottom: pair("#FBFBFD", "#1F2A31"),
+                             inset: pair("#E9E9EE", "#34434B"), border: pair("#AEAEB2", "#46555E"),
+                             borderHighlight: pair("#FFFFFF", "#3A4952"), divider: pair("#AEAEB2", "#2B3034"),
+                             accent: pair("#0067A8", "#008ADF"), onAccent: pair("#FFFFFF", "#FFFFFF"))
             case .sage:
                 return .init(canvas: pair("#EFF2EC", "#0B100D"), surface: pair("#FFFFFF", "#151B17"),
                              surfaceTop: pair("#FFFFFF", "#181F1A"), surfaceBottom: pair("#F9FBF8", "#121714"),

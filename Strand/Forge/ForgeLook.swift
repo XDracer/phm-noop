@@ -30,7 +30,7 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
 
     var blurb: String {
         switch self {
-        case .night: return String(localized: "Black and bold: your scores in bright colour on a dark screen.")
+        case .night: return String(localized: "Slate and bold, like a sports tracker: banded recovery, blue effort, DIN figures.")
         case .daylight: return String(localized: "Colourful, with the mountain sky changing through the day behind light cards.")
         case .coast: return String(localized: "Cool slate colours by the sea, with firmer cards.")
         case .calm: return String(localized: "Warm stone colours, a meadow and classic rings.")
@@ -66,7 +66,8 @@ enum ForgeLook: String, CaseIterable, Codable, Sendable {
         let behind = "noop.skyBehindCards", cards = "noop.cardOpacityPercent", rings = "noop.scoreRingStyle"
         switch self {
         case .night:
-            return [s(profile, "night"), b(sky, false), b(behind, false), i(cards, 100), s(rings, "colored")]
+            return [s(profile, "night"), b(sky, false), b(behind, false), i(cards, 100), s(rings, "colored"),
+                    s("chart.style", "pro")]
         case .daylight:
             return [s(profile, "colorful"), b(sky, true), s(motif, "alps"), b(behind, true), i(cards, 75), s(rings, "organic")]
         case .coast:

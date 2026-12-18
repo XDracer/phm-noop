@@ -20,6 +20,8 @@ public enum ChartStyle: String, CaseIterable, Identifiable, Sendable {
     case aurora     // Nord: frosty arctic blues, aurora green/purple accents
     case sunset     // Ember: dusk ramp violet→coral→gold, violet rest
     case forest     // Earth: mossy forest greens, terracotta, amber
+    case pro        // PHM: sports-tracker colours. Banded red/yellow/green recovery, one blue for effort,
+                    // slate blue sleep with lilac/pink/purple stages, on the slate Night chrome.
 
     public var id: String { rawValue }
     public static let storageKey = "chart.style"
@@ -33,6 +35,7 @@ public enum ChartStyle: String, CaseIterable, Identifiable, Sendable {
         case .aurora:   return String(localized: "Aurora", bundle: .module)
         case .sunset:   return String(localized: "Sunset", bundle: .module)
         case .forest:   return String(localized: "Forest", bundle: .module)
+        case .pro:      return "Pro"
         }
     }
 

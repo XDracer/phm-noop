@@ -835325,40 +835325,6 @@
         }
       }
     },
-    "Black and bold: your scores in bright colour on a dark screen." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Black and bold: your scores in bright colour on a dark screen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noir et net : tes scores en couleurs vives sur un écran sombre."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schwarz und klar: deine Werte in kräftigen Farben auf dunklem Grund."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Negro y nítido: tus puntuaciones en colores vivos sobre fondo oscuro."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nero e deciso: i tuoi punteggi a colori vivaci su schermo scuro."
-          }
-        }
-      }
-    },
     "Skip next alarm" : {
       "localizations" : {
         "fr" : {
@@ -836529,6 +836495,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chiudi NOOP ora"
+          }
+        }
+      }
+    },
+    "Slate and bold, like a sports tracker: banded recovery, blue effort, DIN figures." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slate and bold, like a sports tracker: banded recovery, blue effort, DIN figures."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardoise et contrasté, comme un tracker sportif : récupération en trois couleurs, effort en bleu, chiffres DIN."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schiefer und kräftig wie ein Sport-Tracker: Erholung in drei Farben, Belastung in Blau, DIN-Ziffern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pizarra y contundente, como un tracker deportivo: recuperación en tres colores, esfuerzo en azul, cifras DIN."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ardesia e deciso, come un tracker sportivo: recupero in tre colori, sforzo in blu, cifre DIN."
           }
         }
       }

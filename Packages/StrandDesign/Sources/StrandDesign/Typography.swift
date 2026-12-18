@@ -20,7 +20,8 @@ public enum StrandFont {
     /// Fixed-geometry score numerals use SF Rounded. Prose never comes through this helper; it uses
     /// semantic system roles below so Larger Text receives the native scaling curve.
     private static func roundedSystem(_ size: CGFloat, weight: Font.Weight) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+        // PHM Night look: the figures in D-DIN (`DinNumerals`).
+        DinNumerals.font(size, weight: weight) ?? .system(size: size, weight: weight, design: .rounded)
     }
 
     // MARK: Scale (§9.2)
@@ -50,7 +51,10 @@ public enum StrandFont {
     /// The one figure a detail screen exists for. A step above `title1` and monospaced, for the
     /// single number a screen is opened to read — not for headings, which `title1` still owns.
     /// The new design sets it light: the one large number on the page, large rather than heavy.
-    public static var heroNumber: Font { NoopVisualStyle.skin == .forge ? Font.system(.largeTitle, design: .rounded).weight(.light).monospacedDigit() : Font.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit() }
+    public static var heroNumber: Font {
+        if let din = DinNumerals.font(34, weight: .bold) { return din.monospacedDigit() }
+        return NoopVisualStyle.skin == .forge ? Font.system(.largeTitle, design: .rounded).weight(.light).monospacedDigit() : Font.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit()
+    }
 
     /// Native rounded secondary title. The new design sets section headings one step down, as Apple's
     /// apps do, so the one large figure in a card is the loudest thing under them.

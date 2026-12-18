@@ -1,4 +1,5 @@
 import Foundation
+import StrandDesign
 
 /// PHM build defaults: the data features of the app start on. `register(defaults:)` never overrides a choice the
 /// wearer made, so every switch still turns off from Settings and stays off.
@@ -15,6 +16,7 @@ enum PHMDefaults {
         PuffinExperiment.keepRealtimeForDataKey: true,       // continuous HRV capture...
         PuffinExperiment.continuousHrvOvernightOnlyKey: true, // ...overnight only, to spare the strap's battery
         HydrationStore.enabledKey: true,                     // hydration tracking
+        ChartStyle.storageKey: ChartStyle.pro.rawValue,      // the Pro data colours of the Night look
     ]
 
     static func register(_ defaults: UserDefaults = .standard) {
