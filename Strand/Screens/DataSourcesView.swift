@@ -49,6 +49,7 @@ struct DataSourcesView: View {
     @State private var zeppImporting = false
     @State private var zeppSummary: String?
     @State private var zeppFailed = false
+    @State private var zeppPassword = ""
     #if OURA_CLOUD_IMPORT
     // Oura history import (compiled in ONLY with OURA_CLOUD_IMPORT): a one-time, user-initiated,
     // foreground OAuth + backfill of the user's own history over the Oura API, as an alternative to
@@ -230,16 +231,25 @@ struct DataSourcesView: View {
     }
 
     private var zeppCard: some View {
-        card(title: String(localized: "Zepp scale (Amazfit / Mi)"), icon: "scalemass",
+        card(title: String(localized: "Zepp / Zepp Life (Amazfit, Mi)"), icon: "scalemass",
              tint: StrandPalette.metricAmber,
-             subtitle: String(localized: "Import every weigh-in and body-fat reading from a Zepp or Zepp Life export. In Zepp: Profile → Settings → Export data. The zip it sends is password-protected: unzip it with the password Zepp shows, then choose the BODY .csv here. Importing the same file twice adds nothing.")) {
-            HStack(spacing: NoopMetrics.space3) {
-                Button { presentImporter(.zepp) } label: {
-                    Label(zeppImporting ? "Importing…" : "Choose Zepp export…", systemImage: "tray.and.arrow.down")
+             subtitle: String(localized: "Import your whole Zepp history: steps, distance, calories, all-day heart rate, sleep with its stages, workouts, every weigh-in and the scale's body composition. In Zepp: Profile → Settings → Export data. Choose the zip Zepp sends and type the password it shows. Importing twice adds nothing.")) {
+            VStack(alignment: .leading, spacing: NoopMetrics.space3) {
+                SecureField(String(localized: "Zip password (shown in Zepp)"), text: $zeppPassword)
+                    .autocorrectionDisabled()
+                    #if os(iOS)
+                    .textContentType(.password)
+                    .textInputAutocapitalization(.never)
+                    #endif
+                    .textFieldStyle(.roundedBorder)
+                HStack(spacing: NoopMetrics.space3) {
+                    Button { presentImporter(.zepp) } label: {
+                        Label(zeppImporting ? "Importing…" : "Choose Zepp export…", systemImage: "tray.and.arrow.down")
+                    }
+                    .buttonStyle(NoopButtonStyle(importButtonKind))
+                    .disabled(model.hasActiveImport || zeppImporting || nutritionImporting || liftingImporting || activityFileImporting)
+                    if zeppImporting { ProgressView().controlSize(.small) }
                 }
-                .buttonStyle(NoopButtonStyle(importButtonKind))
-                .disabled(model.hasActiveImport || zeppImporting || nutritionImporting || liftingImporting || activityFileImporting)
-                if zeppImporting { ProgressView().controlSize(.small) }
             }
             if let s = zeppSummary {
                 Text(s).font(StrandFont.subhead)
@@ -252,33 +262,47 @@ struct DataSourcesView: View {
         zeppImporting = true
         zeppSummary = nil
         zeppFailed = false
+        let password = zeppPassword.trimmingCharacters(in: .whitespacesAndNewlines)
         Task {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             do {
-                let parsed = try await Task.detached(priority: .userInitiated) { try ZeppScaleImporter.parse(url: url) }.value
-                let outcome = try await repo.importZeppWeighIns(parsed.weighIns)
-                var msg = String(localized: "Imported \(outcome.weights) weigh-ins")
-                if outcome.bodyFat > 0 { msg += " · " + String(localized: "\(outcome.bodyFat) body-fat readings") }
-                if let a = parsed.earliest, let b = parsed.latest {
+                let parsed = try await Task.detached(priority: .userInitiated) {
+                    try ZeppExportImporter.parse(url: url, password: password.isEmpty ? nil : password)
+                }.value
+                guard !parsed.isEmpty else { throw ZeppScaleImportError.noBodyFile }
+                let o = try await repo.importZeppExport(parsed)
+                var parts: [String] = []
+                if o.days > 0 { parts.append(String(localized: "\(o.days) days")) }
+                if o.sleeps > 0 { parts.append(String(localized: "\(o.sleeps) nights")) }
+                if o.workouts > 0 { parts.append(String(localized: "\(o.workouts) workouts")) }
+                if o.weights > 0 { parts.append(String(localized: "\(o.weights) weigh-ins")) }
+                var msg = String(localized: "Imported") + " " + parts.joined(separator: " · ")
+                if let a = parsed.summary.earliest, let b = parsed.summary.latest {
                     msg += " · \(a.formatted(date: .abbreviated, time: .omitted))-\(b.formatted(date: .abbreviated, time: .omitted))"
                 }
                 zeppSummary = msg
                 zeppFailed = false
-                logImport("Zepp scale: \(outcome.weights) weigh-ins, \(outcome.bodyFat) body fat, \(parsed.skippedRows) rejected")
-            } catch let error as ZeppScaleImportError {
+                logImport("Zepp export: \(o.days) days, \(o.sleeps) nights, \(o.workouts) workouts, \(o.weights) weigh-ins, \(o.bodyFat) body fat, \(parsed.heartRateSamples) HR samples")
+            } catch let error as ZipCryptoError {
                 switch error {
-                case .unreadableZip:
-                    zeppSummary = String(localized: "This zip can't be opened. Zepp locks its export with a password: unzip it first (the password is in the Zepp app), then choose the BODY .csv.")
-                case .noBodyFile:
-                    zeppSummary = String(localized: "No weigh-ins found. Choose the BODY .csv from the Zepp export.")
+                case .passwordRequired:
+                    zeppSummary = String(localized: "This zip is locked. Type the password Zepp showed you when it sent the export, then choose the file again.")
+                case .wrongPassword:
+                    zeppSummary = String(localized: "Wrong password for this zip. Check the one Zepp showed you (it is case-sensitive).")
+                case .unsupported, .notAZip, .corrupt:
+                    zeppSummary = String(localized: "This zip can't be read here. Unzip it in Files or on a computer, then choose the folder's BODY, SLEEP or ACTIVITY .csv, or a new zip of the folder.")
                 }
                 zeppFailed = true
-                logImport("Zepp scale: \(error)")
+                logImport("Zepp export: zip \(error)")
+            } catch is ZeppScaleImportError {
+                zeppSummary = String(localized: "Nothing to import in this file. Choose the zip Zepp sent (Profile → Settings → Export data).")
+                zeppFailed = true
+                logImport("Zepp export: nothing usable")
             } catch {
                 zeppSummary = String(localized: "Import failed: \(error.localizedDescription)")
                 zeppFailed = true
-                logImport("Zepp scale failed: \(error.localizedDescription)")
+                logImport("Zepp export failed: \(error.localizedDescription)")
             }
             zeppImporting = false
         }
@@ -992,8 +1016,12 @@ struct DataSourcesView: View {
             case .nutrition:
                 return [.commaSeparatedText, .plainText]
             case .zepp:
-                // The unzipped BODY .csv (some share sheets type it as text), or a plain zip of the export.
-                return [.commaSeparatedText, .plainText, .zip, .data]
+                // The zip Zepp sends (password-protected), or one unzipped .csv.
+                #if os(macOS)
+                return [.zip, .folder, .commaSeparatedText, .plainText, .data]
+                #else
+                return [.zip, .commaSeparatedText, .plainText, .data]
+                #endif
             case .lifting:
                 // Hevy exports .csv, Liftosaur exports .json — accept both (plus plain text, since some
                 // share sheets type a .csv as text/plain). The importer sniffs the actual format.

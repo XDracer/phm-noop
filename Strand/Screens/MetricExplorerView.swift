@@ -955,9 +955,9 @@ private enum ForgeMetricSource: String, CaseIterable, Identifiable {
         switch self {
         case .all: return true
         case .appleHealth: return metric.source == "apple-health"
-        case .miBand: return metric.source == "xiaomi-band"
+        case .miBand: return metric.source == "xiaomi-band" || metric.source == "zepp"
         case .logged: return ["nutrition-csv", "noop-mood", "noop-weight"].contains(metric.source)
-        case .strap: return !["apple-health", "xiaomi-band", "nutrition-csv", "noop-mood", "noop-weight"].contains(metric.source)
+        case .strap: return !["apple-health", "xiaomi-band", "zepp", "nutrition-csv", "noop-mood", "noop-weight"].contains(metric.source)
         }
     }
 }

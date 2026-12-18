@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(ZIPFoundation)
-import ZIPFoundation
-#endif
 
 // MARK: - Zepp / Zepp Life smart-scale import (source "zepp")
 //
@@ -15,8 +12,8 @@ import ZIPFoundation
 // epoch seconds, epoch milliseconds or a date string, and the optional body-fat percentage. Rows
 // with no usable weight are skipped and counted, never fatal.
 //
-// Zepp's export zip is usually password-protected (the password is shown in the app). An encrypted
-// zip cannot be read here, so the user unzips it first and picks the CSV (or a plain zip of it).
+// The whole export (zip, password, other categories) is read by `ZeppExportImporter`, which uses
+// this parser for the BODY file.
 
 /// One weigh-in from a Zepp body export.
 public struct ZeppWeighIn: Sendable, Equatable {
@@ -41,20 +38,9 @@ public struct ZeppScaleImportResult: Sendable, Equatable {
     public var latest: Date? { weighIns.map(\.takenAt).max() }
 }
 
-public enum ZeppScaleImportError: Error, LocalizedError, Equatable {
-    /// The zip is encrypted (Zepp's export password) or unreadable.
-    case unreadableZip
+public enum ZeppScaleImportError: Error, Equatable {
     /// No CSV with a time and a weight column was found.
     case noBodyFile
-
-    public var errorDescription: String? {
-        switch self {
-        case .unreadableZip:
-            return "The zip could not be opened. Zepp protects its export with a password: unzip it first, then pick the BODY .csv."
-        case .noBodyFile:
-            return "No weigh-ins found. Pick the BODY .csv from the Zepp export."
-        }
-    }
 }
 
 public enum ZeppScaleImporter {
@@ -69,22 +55,6 @@ public enum ZeppScaleImporter {
                           "body_fat_rate", "bodyfatrate"]
 
     // MARK: Entry points
-
-    /// Reads a picked file: a CSV, or a plain (unencrypted) zip holding the export.
-    public static func parse(url: URL) throws -> ZeppScaleImportResult {
-        var isDir: ObjCBool = false
-        if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir), isDir.boolValue {
-            let files = (FileManager.default.enumerator(at: url, includingPropertiesForKeys: nil)?
-                .compactMap { $0 as? URL } ?? [])
-                .filter { $0.pathExtension.lowercased() == "csv" }
-            return try parse(csvFiles: files.compactMap { u in (try? Data(contentsOf: u)).map { (u.lastPathComponent, $0) } })
-        }
-        let data = try Data(contentsOf: url)
-        if isZip(data) {
-            return try parse(csvFiles: try zipCSVs(url: url))
-        }
-        return try parse(csvFiles: [(url.lastPathComponent, data)])
-    }
 
     /// Parses named CSV payloads and keeps the ones that look like a body file. A file whose name
     /// says BODY is preferred, so a profile file that also carries a weight never doubles in.
@@ -179,26 +149,5 @@ public enum ZeppScaleImporter {
 
     static func isZip(_ data: Data) -> Bool {
         data.count >= 4 && data.prefix(4).elementsEqual([0x50, 0x4B, 0x03, 0x04])
-    }
-
-    static func zipCSVs(url: URL) throws -> [(name: String, data: Data)] {
-        #if canImport(ZIPFoundation)
-        let archive: Archive
-        do { archive = try Archive(url: url, accessMode: .read) } catch { throw ZeppScaleImportError.unreadableZip }
-        var files: [(name: String, data: Data)] = []
-        for entry in archive where entry.type == .file && entry.path.lowercased().hasSuffix(".csv") {
-            var buffer = Data()
-            do {
-                _ = try archive.extract(entry, skipCRC32: false) { buffer.append($0) }
-            } catch {
-                // An encrypted entry fails here (ZIPFoundation has no password support).
-                throw ZeppScaleImportError.unreadableZip
-            }
-            files.append(((entry.path as NSString).lastPathComponent, buffer))
-        }
-        return files
-        #else
-        throw ZeppScaleImportError.unreadableZip
-        #endif
     }
 }

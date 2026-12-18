@@ -836057,74 +836057,6 @@
         }
       }
     },
-    "Zepp scale (Amazfit / Mi)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zepp scale (Amazfit / Mi)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Balance Zepp (Amazfit / Mi)"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zepp-Waage (Amazfit / Mi)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Báscula Zepp (Amazfit / Mi)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bilancia Zepp (Amazfit / Mi)"
-          }
-        }
-      }
-    },
-    "Import every weigh-in and body-fat reading from a Zepp or Zepp Life export. In Zepp: Profile → Settings → Export data. The zip it sends is password-protected: unzip it with the password Zepp shows, then choose the BODY .csv here. Importing the same file twice adds nothing." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import every weigh-in and body-fat reading from a Zepp or Zepp Life export. In Zepp: Profile → Settings → Export data. The zip it sends is password-protected: unzip it with the password Zepp shows, then choose the BODY .csv here. Importing the same file twice adds nothing."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importe toutes tes pesées et ton taux de graisse depuis un export Zepp ou Zepp Life. Dans Zepp : Profil → Paramètres → Exporter les données. Le zip reçu est protégé par un mot de passe : décompresse-le avec le mot de passe affiché par Zepp, puis choisis ici le fichier BODY .csv. Importer deux fois le même fichier n'ajoute rien."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importiert alle Wiegungen und Körperfettwerte aus einem Zepp- oder Zepp-Life-Export. In Zepp: Profil → Einstellungen → Daten exportieren. Das ZIP ist passwortgeschützt: mit dem in Zepp angezeigten Passwort entpacken und hier die BODY-.csv wählen. Doppelter Import fügt nichts hinzu."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importa todas tus pesadas y el porcentaje de grasa desde una exportación de Zepp o Zepp Life. En Zepp: Perfil → Ajustes → Exportar datos. El zip está protegido con contraseña: descomprímelo con la contraseña que muestra Zepp y elige aquí el BODY .csv. Importar dos veces el mismo archivo no añade nada."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importa tutte le pesate e la massa grassa da un'esportazione Zepp o Zepp Life. In Zepp: Profilo → Impostazioni → Esporta dati. Lo zip è protetto da password: estrailo con la password mostrata da Zepp, poi scegli qui il file BODY .csv. Importare due volte lo stesso file non aggiunge nulla."
-          }
-        }
-      }
-    },
     "Choose Zepp export…" : {
       "localizations" : {
         "en" : {
@@ -836159,138 +836091,410 @@
         }
       }
     },
-    "Imported %lld weigh-ins" : {
+    "Zepp / Zepp Life (Amazfit, Mi)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Imported %lld weigh-ins"
+            "value" : "Zepp / Zepp Life (Amazfit, Mi)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pesées importées"
+            "value" : "Zepp / Zepp Life (Amazfit, Mi)"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Wiegungen importiert"
+            "value" : "Zepp / Zepp Life (Amazfit, Mi)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pesadas importadas"
+            "value" : "Zepp / Zepp Life (Amazfit, Mi)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld pesate importate"
+            "value" : "Zepp / Zepp Life (Amazfit, Mi)"
           }
         }
       }
     },
-    "%lld body-fat readings" : {
+    "Import your whole Zepp history: steps, distance, calories, all-day heart rate, sleep with its stages, workouts, every weigh-in and the scale's body composition. In Zepp: Profile → Settings → Export data. Choose the zip Zepp sends and type the password it shows. Importing twice adds nothing." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld body-fat readings"
+            "value" : "Import your whole Zepp history: steps, distance, calories, all-day heart rate, sleep with its stages, workouts, every weigh-in and the scale's body composition. In Zepp: Profile → Settings → Export data. Choose the zip Zepp sends and type the password it shows. Importing twice adds nothing."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld mesures de masse grasse"
+            "value" : "Importe tout ton historique Zepp : pas, distance, calories, cardio de la journée, sommeil avec ses phases, séances, toutes les pesées et la composition corporelle de la balance. Dans Zepp : Profil → Paramètres → Exporter les données. Choisis le zip envoyé par Zepp et tape le mot de passe affiché. Importer deux fois n'ajoute rien."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld Körperfettwerte"
+            "value" : "Importiert deinen ganzen Zepp-Verlauf: Schritte, Distanz, Kalorien, Ganztags-Puls, Schlaf mit Phasen, Trainings, alle Wiegungen und die Körperzusammensetzung der Waage. In Zepp: Profil → Einstellungen → Daten exportieren. Wähle das ZIP von Zepp und gib das angezeigte Passwort ein. Doppelter Import fügt nichts hinzu."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld lecturas de grasa corporal"
+            "value" : "Importa todo tu historial de Zepp: pasos, distancia, calorías, pulso de todo el día, sueño con sus fases, entrenamientos, todas las pesadas y la composición corporal de la báscula. En Zepp: Perfil → Ajustes → Exportar datos. Elige el zip que envía Zepp y escribe la contraseña que muestra. Importar dos veces no añade nada."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld misure di massa grassa"
+            "value" : "Importa tutta la cronologia Zepp: passi, distanza, calorie, battito di tutto il giorno, sonno con le fasi, allenamenti, tutte le pesate e la composizione corporea della bilancia. In Zepp: Profilo → Impostazioni → Esporta dati. Scegli lo zip inviato da Zepp e digita la password mostrata. Importare due volte non aggiunge nulla."
           }
         }
       }
     },
-    "This zip can't be opened. Zepp locks its export with a password: unzip it first (the password is in the Zepp app), then choose the BODY .csv." : {
+    "Zip password (shown in Zepp)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This zip can't be opened. Zepp locks its export with a password: unzip it first (the password is in the Zepp app), then choose the BODY .csv."
+            "value" : "Zip password (shown in Zepp)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce zip ne s'ouvre pas. Zepp protège son export par un mot de passe : décompresse-le d'abord (le mot de passe est dans l'app Zepp), puis choisis le fichier BODY .csv."
+            "value" : "Mot de passe du zip (affiché dans Zepp)"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dieses ZIP lässt sich nicht öffnen. Zepp schützt den Export mit einem Passwort: zuerst entpacken (Passwort steht in der Zepp-App), dann die BODY-.csv wählen."
+            "value" : "ZIP-Passwort (in Zepp angezeigt)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este zip no se puede abrir. Zepp protege la exportación con contraseña: descomprímelo primero (la contraseña está en la app Zepp) y elige el BODY .csv."
+            "value" : "Contraseña del zip (la muestra Zepp)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo zip non si apre. Zepp protegge l'esportazione con una password: estrailo prima (la password è nell'app Zepp), poi scegli il file BODY .csv."
+            "value" : "Password dello zip (mostrata in Zepp)"
           }
         }
       }
     },
-    "No weigh-ins found. Choose the BODY .csv from the Zepp export." : {
+    "This zip is locked. Type the password Zepp showed you when it sent the export, then choose the file again." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No weigh-ins found. Choose the BODY .csv from the Zepp export."
+            "value" : "This zip is locked. Type the password Zepp showed you when it sent the export, then choose the file again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune pesée trouvée. Choisis le fichier BODY .csv de l'export Zepp."
+            "value" : "Ce zip est verrouillé. Tape le mot de passe que Zepp t'a affiché à l'envoi de l'export, puis choisis à nouveau le fichier."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Wiegungen gefunden. Wähle die BODY-.csv aus dem Zepp-Export."
+            "value" : "Dieses ZIP ist gesperrt. Gib das Passwort ein, das Zepp beim Export angezeigt hat, und wähle die Datei erneut."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No se encontraron pesadas. Elige el BODY .csv de la exportación de Zepp."
+            "value" : "Este zip está bloqueado. Escribe la contraseña que Zepp mostró al enviar la exportación y vuelve a elegir el archivo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuna pesata trovata. Scegli il file BODY .csv dell'esportazione Zepp."
+            "value" : "Questo zip è bloccato. Digita la password mostrata da Zepp all'invio dell'esportazione, poi scegli di nuovo il file."
+          }
+        }
+      }
+    },
+    "Wrong password for this zip. Check the one Zepp showed you (it is case-sensitive)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong password for this zip. Check the one Zepp showed you (it is case-sensitive)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mauvais mot de passe pour ce zip. Vérifie celui affiché par Zepp (majuscules et minuscules comptent)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falsches Passwort für dieses ZIP. Prüfe das von Zepp angezeigte (Groß-/Kleinschreibung zählt)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña incorrecta para este zip. Revisa la que mostró Zepp (distingue mayúsculas)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password errata per questo zip. Controlla quella mostrata da Zepp (maiuscole e minuscole contano)."
+          }
+        }
+      }
+    },
+    "This zip can't be read here. Unzip it in Files or on a computer, then choose the folder's BODY, SLEEP or ACTIVITY .csv, or a new zip of the folder." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This zip can't be read here. Unzip it in Files or on a computer, then choose the folder's BODY, SLEEP or ACTIVITY .csv, or a new zip of the folder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce zip ne peut pas être lu ici. Décompresse-le dans Fichiers ou sur un ordinateur, puis choisis un .csv BODY, SLEEP ou ACTIVITY du dossier, ou un nouveau zip du dossier."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses ZIP kann hier nicht gelesen werden. Entpacke es in Dateien oder am Computer und wähle eine BODY-, SLEEP- oder ACTIVITY-.csv oder ein neues ZIP des Ordners."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este zip no se puede leer aquí. Descomprímelo en Archivos o en un ordenador y elige un .csv BODY, SLEEP o ACTIVITY, o un zip nuevo de la carpeta."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo zip non si può leggere qui. Estrailo in File o su un computer, poi scegli un .csv BODY, SLEEP o ACTIVITY della cartella, o un nuovo zip della cartella."
+          }
+        }
+      }
+    },
+    "Nothing to import in this file. Choose the zip Zepp sent (Profile → Settings → Export data)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to import in this file. Choose the zip Zepp sent (Profile → Settings → Export data)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à importer dans ce fichier. Choisis le zip envoyé par Zepp (Profil → Paramètres → Exporter les données)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts zu importieren in dieser Datei. Wähle das ZIP von Zepp (Profil → Einstellungen → Daten exportieren)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nada que importar en este archivo. Elige el zip que envió Zepp (Perfil → Ajustes → Exportar datos)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niente da importare in questo file. Scegli lo zip inviato da Zepp (Profilo → Impostazioni → Esporta dati)."
+          }
+        }
+      }
+    },
+    "Muscle Mass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muscle Mass"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masse musculaire"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muskelmasse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa muscular"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa muscolare"
+          }
+        }
+      }
+    },
+    "Body Water" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body Water"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eau corporelle"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Körperwasser"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agua corporal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acqua corporea"
+          }
+        }
+      }
+    },
+    "Bone Mass" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bone Mass"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masse osseuse"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Knochenmasse"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masa ósea"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Massa ossea"
+          }
+        }
+      }
+    },
+    "Visceral Fat" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visceral Fat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graisse viscérale"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viszeralfett"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasa visceral"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grasso viscerale"
+          }
+        }
+      }
+    },
+    "Basal Metabolism" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basal Metabolism"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Métabolisme de base"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grundumsatz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolismo basal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metabolismo basale"
           }
         }
       }

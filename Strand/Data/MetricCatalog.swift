@@ -21,7 +21,8 @@ struct MetricDescriptor: Identifiable, Hashable {
     var sourceLabel: String {
         switch source {
         case "apple-health": return "Apple Health"
-        case "xiaomi-band":  return "Mi Band"
+        case "xiaomi-band":  return "Mi Band / Zepp"
+        case "zepp":         return "Zepp"
         case "nutrition-csv": return String(localized: "Nutrition")
         case "noop-mood":    return String(localized: "Mood")
         case "noop-weight":  return String(localized: "Logged in NOOP")
@@ -235,6 +236,15 @@ enum MetricCatalog {
         d("steps", String(localized: "Steps"), "Effort", "", "xiaomi-band", "figure.walk", 0, true),
         d("intensity_min", String(localized: "Intensity Minutes"), "Effort", "min", "xiaomi-band", "figure.run", 0, true),
         d("stress", String(localized: "Stress"), "Health", "/100", "xiaomi-band", "gauge.with.dots.needle.50percent", 0, false),
+
+        // ── Zepp scale body composition (Zepp / Zepp Life export). The scale's own estimates,
+        //    kept under their own source so they never blend with Apple Health or a DEXA scan.
+        d("muscle_mass_kg", String(localized: "Muscle Mass"), "Health", "kg", "zepp", "figure.strengthtraining.traditional", 1, true),
+        d("body_water_pct", String(localized: "Body Water"), "Health", "%", "zepp", "drop.fill", 1, nil),
+        d("bone_mass_kg", String(localized: "Bone Mass"), "Health", "kg", "zepp", "figure.stand", 1, nil),
+        d("visceral_fat", String(localized: "Visceral Fat"), "Health", "", "zepp", "circle.dotted", 0, false),
+        d("bmr_kcal", String(localized: "Basal Metabolism"), "Health", "kcal", "zepp", "flame", 0, nil),
+        d("bmi", "BMI", "Health", "", "zepp", "figure", 1, nil),
     ]
 
     /// Measures the browsing lists leave out: NOOP's own VO₂max estimate is computed for the Lab only, and every

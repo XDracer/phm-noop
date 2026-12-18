@@ -19,6 +19,14 @@ enum XiaomiImporter {
     static func importExport(url: URL, into store: WhoopStore, deviceId: String = deviceId,
                              trace: (@Sendable ([String]) -> Void)? = nil) async throws -> ImportSummary {
         let result = try ImportCoordinator().importXiaomiBand(from: url)
+        return try await persist(result, into: store, deviceId: deviceId, trace: trace)
+    }
+
+    /// Writes a parsed Mi Band-shaped result. Shared with the Zepp export import (`ZeppImporter`),
+    /// whose days and nights come out in the same shape.
+    @discardableResult
+    static func persist(_ result: XiaomiImportResult, into store: WhoopStore, deviceId: String = deviceId,
+                        trace: (@Sendable ([String]) -> Void)? = nil) async throws -> ImportSummary {
 
         // Day rollups → DailyMetric. The Mi Fitness export has no HRV / recovery /
         // respiration, so those stay nil and NOOP derives what it can locally.
