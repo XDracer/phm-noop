@@ -630,8 +630,16 @@ struct ForgeSectionTitle: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
-            Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
-                .accessibilityAddTraits(.isHeader)
+            Group {
+                if ProLook.isOn {
+                    // PHM: section names in tracked capitals.
+                    Text(title).font(.system(size: 15, weight: .bold)).tracking(1.6).textCase(.uppercase)
+                } else {
+                    Text(title).font(ForgeFont.section)
+                }
+            }
+            .foregroundStyle(ForgeColor.text).legibleOnPhoto()
+            .accessibilityAddTraits(.isHeader)
             Spacer()
             if let action {
                 Button(action: action.run) {

@@ -17,6 +17,7 @@ enum PHMDefaults {
         PuffinExperiment.continuousHrvOvernightOnlyKey: true, // ...overnight only, to spare the strap's battery
         HydrationStore.enabledKey: true,                     // hydration tracking
         ChartStyle.storageKey: ChartStyle.pro.rawValue,      // the Pro data colours of the Night look
+        UnitPrefs.effortScaleKey: EffortScale.whoop.rawValue, // Effort on the 0–21 axis, as on PHM
     ]
 
     static func register(_ defaults: UserDefaults = .standard) {

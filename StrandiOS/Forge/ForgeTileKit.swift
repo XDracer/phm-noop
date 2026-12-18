@@ -30,10 +30,20 @@ struct ForgeTileHeader: View {
                 .foregroundStyle(tint)
                 .frame(minWidth: 20)
                 .accessibilityHidden(true)
-            Text(verbatim: title)
-                .font(.system(.subheadline, weight: .semibold))
-                .foregroundStyle(ForgeColor.text)
-                .lineLimit(1)
+            if ProLook.isOn {
+                // PHM: tile names in small tracked capitals.
+                Text(verbatim: title)
+                    .font(.system(size: 13, weight: .bold))
+                    .tracking(1.4)
+                    .textCase(.uppercase)
+                    .foregroundStyle(ForgeColor.text)
+                    .lineLimit(1)
+            } else {
+                Text(verbatim: title)
+                    .font(.system(.subheadline, weight: .semibold))
+                    .foregroundStyle(ForgeColor.text)
+                    .lineLimit(1)
+            }
             Spacer(minLength: 8)
             if let trailing {
                 Text(verbatim: trailing)

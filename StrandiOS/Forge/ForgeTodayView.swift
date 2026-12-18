@@ -364,7 +364,33 @@ struct ForgeTodayView: View {
                             tint: livingRingTint(.rest, score: snapshot.loaded ? snapshot.rest : nil))
         let effortRoute = ForgeRoute.effort(stored: snapshot.effortStored, charge: chargeScore)
         let restRoute = ForgeRoute.rest(snapshot.loaded ? snapshot.rest : nil)
-        return OrganicScoreHeroClock(dataReady: snapshot.loaded || effortScore != nil) { frame in
+        // Night look (PHM): the sports-tracker order and dial. Sleep, recovery, strain, each a plain arc.
+        if ProLook.isOn {
+            let restScore = snapshot.loaded ? snapshot.rest : nil
+            let effortMax: Double = effortScale == .whoop ? 21 : 100
+            let proDiameter = min(118, max(92, (rowWidth - 32) / 3 - 10))
+            return AnyView(HStack(alignment: .top, spacing: 0) {
+                proRingCell(label: DomainTheme.rest.productName, fraction: restScore.map { $0 / 100 },
+                            tint: ForgeColor.dyn(0x7FA6BF, 0x7FA6BF), figure: restScore.map { "\(Int($0.rounded()))" }, unit: "%",
+                            diameter: proDiameter, route: restRoute)
+                proRingCell(label: DomainTheme.charge.productName, fraction: chargeScore.map { $0 / 100 },
+                            tint: chargeScore.map { StrandPalette.chargeBandColor(ChargeBand.of(score: $0)) } ?? .gray,
+                            figure: chargeScore.map { "\(Int($0.rounded()))" }, unit: "%",
+                            diameter: proDiameter, route: ForgeRoute.charge)
+                proRingCell(label: DomainTheme.effort.productName, fraction: effortScore.map { $0 / effortMax },
+                            tint: ForgeColor.dyn(0x008ADF, 0x008ADF),
+                            figure: snapshot.effortStored.map { ForgeToday.effortText($0, scale: effortScale) }, unit: nil,
+                            diameter: proDiameter, route: effortRoute)
+            }
+            .frame(maxWidth: .infinity)
+            .background(GeometryReader { geo in
+                Color.clear
+                    .onAppear { rowWidth = geo.size.width }
+                    .onChange(of: geo.size.width) { _, w in rowWidth = w }
+            })
+            .padding(.vertical, 8))
+        }
+        return AnyView(OrganicScoreHeroClock(dataReady: snapshot.loaded || effortScore != nil) { frame in
             HStack(alignment: .top, spacing: 0) {
                 ringCell(charge, frame: frame, diameter: diameter, hit: hit, route: ForgeRoute.charge)
                 ringCell(effort, frame: frame, diameter: diameter, hit: hit, route: effortRoute)
@@ -377,7 +403,30 @@ struct ForgeTodayView: View {
                 .onAppear { rowWidth = geo.size.width }
                 .onChange(of: geo.size.width) { _, w in rowWidth = w }
         })
-        .padding(.vertical, 4)
+        .padding(.vertical, 4))
+    }
+
+    /// One dial of the Night look's row: the ring, then its name in tracked capitals with a chevron.
+    private func proRingCell<Route: Hashable>(label: String, fraction: Double?, tint: Color, figure: String?,
+                                              unit: String?, diameter: CGFloat, route: Route) -> some View {
+        NavigationLink(value: route) {
+            VStack(spacing: 10) {
+                ProScoreRing(fraction: fraction, tint: tint, figure: figure, unit: unit, diameter: diameter)
+                HStack(spacing: 3) {
+                    ProCapsLabel(text: label, size: 12)
+                    Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(ForgeColor.dyn(0xB0B5BA, 0xB0B5BA))
+                }
+                .lineLimit(1).minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(LiquidPressStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text(figure.map { "\($0)\(unit ?? "")" } ?? String(localized: "no data yet")))
+        .accessibilityAddTraits(.isButton)
     }
 
     /// Under the rings, only when Charge is carried from an earlier night: whose night it is, as
