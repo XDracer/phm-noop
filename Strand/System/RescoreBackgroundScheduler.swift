@@ -272,9 +272,14 @@ enum RescoreBackgroundScheduler {
     nonisolated static func paceIfBackgrounded(since mark: inout UInt64) async {
         let workSeconds = Double(DispatchTime.now().uptimeNanoseconds &- mark) / 1_000_000_000
         let background = await MainActor.run { isBackgrounded }
-        let rest = RescoreBackgroundPolicy.restSeconds(afterWorkSeconds: workSeconds, isBackground: background)
+        // PHM (after Aura 12.1.5 / 12.2.1): a hot phone or Low Power Mode paces the pass as if the app were in the
+        // background, so a long rescore rests between chunks instead of heating the phone further.
+        let thermal = ProcessInfo.processInfo.thermalState
+        let constrained = thermal == .serious || thermal == .critical || ProcessInfo.processInfo.isLowPowerModeEnabled
+        let paced = background || constrained
+        let rest = RescoreBackgroundPolicy.restSeconds(afterWorkSeconds: workSeconds, isBackground: paced)
         if rest > 0 { try? await Task.sleep(nanoseconds: UInt64(rest * 1_000_000_000)) }
-        if rest > 0 || !background { mark = DispatchTime.now().uptimeNanoseconds }
+        if rest > 0 || !paced { mark = DispatchTime.now().uptimeNanoseconds }
     }
 
     /// Hold an execution assertion for the duration of `work` so a SHORT pass is not suspended halfway.
