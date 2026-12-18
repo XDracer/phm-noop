@@ -85,6 +85,12 @@ struct StrandiOSApp: App {
         // (Classic/Liquid/Trends/Overview). Must run before any Today host reads its @AppStorage.
         TodayDashboardStyle.migrateLegacyBoolIfNeeded()
 
+        // PHM: every data feature on by default (Griin, 2026-12-18). Registered defaults only, so a switch turned
+        // off in Settings stays off. Anything that writes a setting ON the strap (deep data, ECG gate, broadcast,
+        // protocol probes) is left opt-in. Continuous HRV comes with its overnight-only default registered too,
+        // so the #1008 migration below never reads this install as a legacy one and streams 24/7.
+        PHMDefaults.register()
+
         // #1008: pin the pre-change Overnight-only default for existing installs before
         // anything reads it. Idempotent; a no-op on fresh installs and after the first launch.
         PuffinExperiment.migrateContinuousHrvOvernightDefault()
