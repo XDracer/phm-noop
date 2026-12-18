@@ -64,7 +64,7 @@ struct StudioDraftReview: View {
 
     private var critiques: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "Where the coach suggests something else")).font(ForgeFont.section)
+            Text(String(localized: "Where the coach suggests something else")).font(ForgeFont.section).proCaps()
             ForEach(plan.critiques.indices, id: \.self) { i in
                 let c = plan.critiques[i]
                 VStack(alignment: .leading, spacing: 8) {
@@ -92,7 +92,7 @@ struct StudioDraftReview: View {
         let shown = StudioDraftLogic.shown(checked.findings)
         if !shown.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text(String(localized: "Adjusted for you")).font(ForgeFont.section)
+                Text(String(localized: "Adjusted for you")).font(ForgeFont.section).proCaps()
                 ForEach(Array(shown.enumerated()), id: \.offset) { _, f in
                     Text(StudioFindingText.sentence(f, goals: plan.goals.goals))
                         .font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)

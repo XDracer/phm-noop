@@ -33,7 +33,7 @@ struct ForgeBedtimeRegularityCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Steady bedtime").font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+            Text("Steady bedtime").font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 .accessibilityAddTraits(.isHeader)
             if let loaded {
                 if let summary = loaded.summary {

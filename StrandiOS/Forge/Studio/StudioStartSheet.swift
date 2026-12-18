@@ -159,7 +159,7 @@ struct StudioStartSheet: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(String(localized: "Just one kind"))
-                            .font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                            .font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                             .accessibilityAddTraits(.isHeader)
                         ForgeGroup {
                             row(.strength, symbol: "dumbbell.fill", tint: StudioKind.tint(.strength).color,
@@ -221,7 +221,7 @@ struct StudioSystemsList: View {
                 ForEach(StudioStartLogic.areas(), id: \.area) { entry in
                     VStack(alignment: .leading, spacing: 8) {
                         Text(StudioSystemText.area(entry.area))
-                            .font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                            .font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                             .accessibilityAddTraits(.isHeader)
                         ForEach(entry.systems) { system in
                             NavigationLink { StudioSystemDetail(system: system, pick: pick) } label: {
@@ -298,7 +298,7 @@ struct StudioSystemDetail: View {
                     figure(StudioSystemText.clock(system.weeklyMinutes), String(localized: "hours a week"))
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "How it works")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                    Text(String(localized: "How it works")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                         .accessibilityAddTraits(.isHeader)
                     Text(StudioSystemText.method(system)).font(ForgeFont.body).foregroundStyle(ForgeColor.text)
                         .fixedSize(horizontal: false, vertical: true)
@@ -306,7 +306,7 @@ struct StudioSystemDetail: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "A usual week")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                    Text(String(localized: "A usual week")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                         .accessibilityAddTraits(.isHeader)
                     weekStrip
                     Text(String(localized: "You change the days and minutes on the next step."))
@@ -413,7 +413,7 @@ struct StudioImportView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
-                        Text(String(localized: "The plan as text")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                        Text(String(localized: "The plan as text")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                         Spacer()
                         if reading { ProgressView() }
                     }

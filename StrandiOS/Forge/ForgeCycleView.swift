@@ -578,7 +578,7 @@ struct ForgeCycleTopicView: View {
                     Image(systemName: topic.symbol).font(.system(size: 36, weight: .semibold)).foregroundStyle(phase.color)
                         .frame(width: 84, height: 84).background(Circle().fill(phase.color.opacity(ForgeOpacity.wash)))
                         .accessibilityHidden(true)
-                    Text(topic.title).font(ForgeFont.largeTitle).foregroundStyle(ForgeColor.text)
+                    Text(topic.title).font(ForgeFont.largeTitle).proCaps().foregroundStyle(ForgeColor.text)
                         .accessibilityAddTraits(.isHeader)
                 }
                 .frame(maxWidth: .infinity)

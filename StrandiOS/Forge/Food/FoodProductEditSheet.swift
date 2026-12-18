@@ -73,7 +73,7 @@ struct FoodProductEditSheet: View {
     }
 
     private func section(_ title: String) -> some View {
-        Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).padding(.top, 4)
+        Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).padding(.top, 4)
     }
 
     // MARK: Energy
@@ -83,7 +83,7 @@ struct FoodProductEditSheet: View {
     private var energyCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Energy").font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                Text("Energy").font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 Spacer(minLength: 8)
                 ForgeBadge(text: badge.text, tone: badge.tone)
             }

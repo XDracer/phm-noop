@@ -79,7 +79,7 @@ struct StudioStrengthPrefsCard: View {
         HStack(alignment: .top, spacing: 12) {
             ForgeSymbolTile(symbol: "dumbbell.fill", tint: StudioKind.tint(.strength).color, size: 34)
             VStack(alignment: .leading, spacing: 4) {
-                Text(String(localized: "Your strength sessions")).font(ForgeFont.section)
+                Text(String(localized: "Your strength sessions")).font(ForgeFont.section).proCaps()
                 Text(String(localized: "The coach suggests these. Change anything you like."))
                     .font(ForgeFont.caption)
                     .foregroundStyle(ForgeColor.secondary)
@@ -209,7 +209,7 @@ struct StudioWhySheet: View {
             .navigationTitle(String(localized: "Why this exercise"))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .top) {
-                Text(name).font(ForgeFont.section).frame(maxWidth: .infinity, alignment: .leading)
+                Text(name).font(ForgeFont.section).proCaps().frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20).padding(.top, 8)
             }
             .toolbar {

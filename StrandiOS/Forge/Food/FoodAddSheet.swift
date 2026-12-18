@@ -59,7 +59,7 @@ struct FoodAddSheet: View {
                                 mineList
                             } label: {
                                 LabeledContent("My foods", value: "\(search.mine.count)")
-                                    .font(ForgeFont.cardTitle)
+                                    .font(ForgeFont.cardTitle).proCaps()
                             }
                         } footer: {
                             Text("Foods you scan or type in, and your recipes.")
@@ -209,7 +209,7 @@ struct FoodAddSheet: View {
                             onPick: pick, onFavourite: favourite, onQuickAdd: quickAdd)
             }
             Button("Build a meal", systemImage: "plus.square.on.square", action: buildMeal)
-                .font(ForgeFont.cardTitle)
+                .font(ForgeFont.cardTitle).proCaps()
                 .foregroundStyle(ForgeColor.food)
         } header: {
             Text("Favourites")
@@ -336,7 +336,7 @@ struct FoodPotRow: View {
                 Button("Delete pot", systemImage: "trash", role: .destructive, action: remove)
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(pot.name).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text).lineLimit(2)
+                    Text(pot.name).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text).lineLimit(2)
                     Text("\(FoodPortionText.servings(left)) of \(FoodPortionText.servings(pot.servings)) portions left")
                         .font(ForgeFont.caption).monospacedDigit().foregroundStyle(ForgeColor.secondary)
                 }

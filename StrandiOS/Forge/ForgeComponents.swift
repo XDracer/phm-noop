@@ -101,7 +101,8 @@ struct ForgeRow: View {
                 }
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(.system(.callout, weight: compact ? .regular : .semibold))
+                Text(title).font(ProLook.isOn ? .system(size: 13, weight: .bold) : .system(.callout, weight: compact ? .regular : .semibold))
+                    .proCaps()
                     .foregroundStyle(ForgeColor.text)
                     .lineLimit(1)
                 if let subtitle {

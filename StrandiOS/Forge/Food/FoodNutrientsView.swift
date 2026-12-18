@@ -26,7 +26,7 @@ struct FoodNutrientsView: View {
                 .pickerStyle(.segmented)
                 ForEach(FoodNutrientReport.groups, id: \.name) { group in
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(FoodText.group(group.name)).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                        Text(FoodText.group(group.name)).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                             .padding(.bottom, 4)
                         ForEach(rows(group.nutrients), id: \.nutrient) { row in
                             Divider()

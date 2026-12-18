@@ -17,7 +17,7 @@ struct ForgeSimilarNightsCard: View {
                     HStack(spacing: 8) {
                         Image(systemName: "moon.stars").foregroundStyle(ForgeColor.restInk)
                             .accessibilityHidden(true)
-                        Text(words.title).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                        Text(words.title).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                             .accessibilityAddTraits(.isHeader)
                     }
                     Text(words.summary).font(ForgeFont.body).foregroundStyle(ForgeColor.text)

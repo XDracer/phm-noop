@@ -79,3 +79,11 @@ enum ProLook {
         value.formatted(.number.precision(.fractionLength(decimals)).locale(AppLanguage.activeLocale))
     }
 }
+
+extension View {
+    /// PHM: titles in tracked capitals under the Night look; unchanged otherwise.
+    func proCaps(_ tracking: CGFloat = 1.2) -> some View {
+        self.textCase(ProLook.isOn ? .uppercase : nil)
+            .tracking(ProLook.isOn ? tracking : 0)
+    }
+}

@@ -26,7 +26,7 @@ struct StudioOfferCard: View {
                 Image(systemName: StudioOfferText.symbol(offer.kind))
                     .foregroundStyle(ForgeColor.trainingAccent)
                 Text(StudioOfferText.title(offer))
-                    .font(ForgeFont.cardTitle)
+                    .font(ForgeFont.cardTitle).proCaps()
                     .foregroundStyle(ForgeColor.text)
             }
             Text(StudioOfferText.because(offer))

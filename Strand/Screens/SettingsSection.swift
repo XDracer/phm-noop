@@ -56,6 +56,8 @@ struct SettingsSection<Content: View>: View {
                                 .accessibilityHidden(true)
                             Text(title)
                                 .font(StrandFont.title2)
+                                .textCase(DinNumerals.enabled ? .uppercase : nil)
+                                .tracking(DinNumerals.enabled ? 1.5 : 0)
                                 .foregroundStyle(StrandPalette.textPrimary)
                         }
                         if let headerAction {

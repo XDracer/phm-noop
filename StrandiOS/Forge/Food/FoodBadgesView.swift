@@ -14,7 +14,7 @@ struct FoodBadgesView: View {
             VStack(alignment: .leading, spacing: 24) {
                 if summary.streakDays >= 1 {
                     Label(String(localized: "\(summary.streakDays) days logged in a row"), systemImage: "flame.fill")
-                        .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.effortInk)
+                        .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.effortInk)
                 }
                 LazyVGrid(columns: columns, spacing: 24) {
                     ForEach(FoodText.allBadges, id: \.self) { badge in

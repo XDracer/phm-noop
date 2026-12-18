@@ -24,7 +24,7 @@ struct FoodNoteCard: View {
                 HStack(alignment: .top, spacing: 12) {
                     VStack(alignment: .leading, spacing: 4) {
                         Label("Nutrition quality", systemImage: "leaf.fill")
-                            .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                            .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                             .labelStyle(TintedIconLabel(tint: ForgeColor.nutrientLeaf))
                         Text("How healthy you are eating, out of 10")
                             .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
@@ -43,7 +43,7 @@ struct FoodNoteCard: View {
                             Text(note?.provisional == true ? String(localized: "Today so far") : String(localized: "This day"))
                                 .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                             Text(note.map { FoodText.noteWord($0.score) } ?? "–")
-                                .font(ForgeFont.cardTitle).foregroundStyle(FoodQualityRing.tint(note?.score))
+                                .font(ForgeFont.cardTitle).proCaps().foregroundStyle(FoodQualityRing.tint(note?.score))
                         }
                         HStack(spacing: 16) {
                             small(String(localized: "Last 7 days"), week)

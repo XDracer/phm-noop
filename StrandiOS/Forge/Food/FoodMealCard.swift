@@ -27,7 +27,7 @@ struct FoodMealCard: View {
                 FoodMealPicture(source: picture).padding(.bottom, 12)
             }
             HStack(alignment: .center, spacing: 8) {
-                Text(FoodText.meal(meal.kind)).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                Text(FoodText.meal(meal.kind)).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 Text(meal.start, format: .dateTime.hour().minute()).font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                 Spacer()
                 Text("\(FoodText.kcal(meal.totals[.energyKcal])) kcal").font(.subheadline).foregroundStyle(ForgeColor.secondary)

@@ -17,7 +17,7 @@ struct FoodSavedMealRow: View {
                 HStack(spacing: 12) {
                     FoodThumbnail(motif: FoodSavedMealRow.motif(meal))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(meal.name).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text).lineLimit(1)
+                        Text(meal.name).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text).lineLimit(1)
                         Text(FoodSavedMealRow.foods(meal)).font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary).lineLimit(1)
                     }
                     Spacer(minLength: 0)

@@ -82,7 +82,7 @@ struct StudioAuditView: View {
     private func section<Content: View>(_ title: String, codes: Set<StudioFinding.Code>,
                                         @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+            Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
             content()
             ForEach(findings(codes), id: \.self) { finding in findingRow(finding) }
         }
@@ -263,7 +263,7 @@ struct StudioAuditView: View {
         let rest = StudioAuditLogic.otherFindings(audit)
         if !rest.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                Text(String(localized: "Adjusted for you")).font(ForgeFont.section)
+                Text(String(localized: "Adjusted for you")).font(ForgeFont.section).proCaps()
                 ForEach(rest, id: \.self) { findingRow($0) }
             }
         }

@@ -105,7 +105,7 @@ struct StudioGoalStackView: View {
     private var picked: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(String(localized: "Your goals, most important first"))
-                .font(ForgeFont.section)
+                .font(ForgeFont.section).proCaps()
                 .foregroundStyle(ForgeColor.text)
             Text(String(localized: "Drag to change the order. The first goal decides the phases; the others get at least what keeps them."))
                 .font(ForgeFont.caption)

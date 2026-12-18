@@ -97,7 +97,7 @@ struct StudioAddDoseSheet: View {
                 } else if let added {
                     Text(sentence).font(ForgeFont.body).foregroundStyle(ForgeColor.text)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(String(localized: "Next week")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                    Text(String(localized: "Next week")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                     ForEach(added.plan.week(added.week)) { session in
                         StudioSessionCard(session: session, exerciseName: studio.exerciseName, compact: true)
                     }

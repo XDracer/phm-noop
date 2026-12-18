@@ -90,7 +90,7 @@ struct ForgeWeeklyReportView: View {
                 Text(String(localized: "\(first.formatted(.dateTime.day().month(.abbreviated).locale(AppLanguage.activeLocale))) to \(last.formatted(.dateTime.day().month(.abbreviated).locale(AppLanguage.activeLocale)))").uppercased(with: AppLanguage.activeLocale))
                     .font(ForgeFont.overDate).foregroundStyle(ForgeColor.secondary)
                 Text("Week \(calendar.component(.weekOfYear, from: first))")
-                    .font(ForgeFont.largeTitle).foregroundStyle(ForgeColor.text)
+                    .font(ForgeFont.largeTitle).proCaps().foregroundStyle(ForgeColor.text)
             }
         }
         .padding(.horizontal, 4)
@@ -260,7 +260,7 @@ struct ForgeWeeklyReportView: View {
     private func chargeChart(_ w: (this: ForgeWeekly.Week, last: ForgeWeekly.Week)) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(DomainTheme.charge.productName).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                Text(DomainTheme.charge.productName).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 Spacer()
                 Text("this week vs last week").font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
             }
@@ -292,7 +292,7 @@ struct ForgeWeeklyReportView: View {
         let need = SleepModel.currentNeedMin(days: repo.days, restTraits: repo.restTraits) / 60
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Sleep").font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                Text("Sleep").font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 Spacer()
                 Text("hours against your need").font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
             }
@@ -317,7 +317,7 @@ struct ForgeWeeklyReportView: View {
 
     private func effortBars(_ week: ForgeWeekly.Week) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Training load").font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+            Text("Training load").font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
             Chart {
                 ForEach(0..<7, id: \.self) { i in
                     BarMark(x: .value("Day", i),

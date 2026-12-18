@@ -22,7 +22,7 @@ struct FoodItemRow: View {
                 HStack(spacing: 12) {
                     FoodThumbnail(motif: motif)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(item.name).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text).lineLimit(2)
+                        Text(item.name).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text).lineLimit(2)
                         HStack(spacing: 4) {
                             if fitsPlan {
                                 Image(systemName: "leaf.fill").foregroundStyle(ForgeColor.nutrientLeaf)

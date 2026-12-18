@@ -21,7 +21,7 @@ struct StudioEatingCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(String(localized: "And your eating?")).font(ForgeFont.section)
+                Text(String(localized: "And your eating?")).font(ForgeFont.section).proCaps()
                     .foregroundStyle(ForgeColor.text)
                     .accessibilityAddTraits(.isHeader)
                 Text(String(localized: "Set your daily calories to match. Optional."))

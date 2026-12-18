@@ -10,7 +10,7 @@ struct FoodReminderInvite: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Daily look back", systemImage: "bell.badge")
-                .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
             Text("Each morning your note and goal from yesterday, and on Mondays the week. In the evening only when one meal can still close a gap.")
                 .font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)
                 .fixedSize(horizontal: false, vertical: true)

@@ -289,7 +289,7 @@ struct ForgeSleepView: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center) {
                 Text(Repository.isLastNight(endTs: night.session.endTs, now: Date()) ? "Last night" : "This night")
-                    .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                    .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 Spacer()
                 Text("\(night.onsetText) to \(night.wakeText)")
                     .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)

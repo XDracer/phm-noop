@@ -88,7 +88,7 @@ struct StudioAthleteProfileView: View {
             }
             .accessibilityHidden(true)
             Text(String(localized: "This fills in as you train"))
-                .font(ForgeFont.cardTitle)
+                .font(ForgeFont.cardTitle).proCaps()
                 .foregroundStyle(ForgeColor.text)
             Text(String(localized: "After a few logged runs and strength sessions, this page shows your paces, your strength, how long you take to recover and the days you really train. The plan uses each of them as soon as it is known."))
                 .font(ForgeFont.body)

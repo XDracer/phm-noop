@@ -66,7 +66,7 @@ struct ForgeEffortDetailView: View {
                         let figure = ForgeToday.effortText(value, scale: effortScale)
                         return "Why \(figure)?"
                     } ?? "What added to it today")
-                        .font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                        .font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                         .padding(.horizontal, 4)
                     if todayWorkouts.isEmpty {
                         Text("No workout yet today. Effort also counts everyday movement and heart rate through the day.")
@@ -192,7 +192,7 @@ struct ForgeRestDetailView: View {
                             let figure = "\(Int(value.rounded())) %"
                             return "Why \(figure)?"
                         } ?? "What shaped it")
-                            .font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                            .font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                             .padding(.horizontal, 4)
                         // A factor that has never left zero (last night 0, usually 0) has no nights behind it
                         // yet; it is left out rather than shown as a result.
@@ -335,7 +335,7 @@ struct ForgeDailyChart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
-                Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if let history {
@@ -419,7 +419,7 @@ struct ForgeExplainer<Picture: View>: View {
         VStack(alignment: .leading, spacing: 10) {
             picture()
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                 Text(text).font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -444,7 +444,7 @@ struct ForgeDetailHeader: View {
                     if ProLook.isOn {
                         Text(title).font(.system(size: 24, weight: .heavy)).tracking(1.5).textCase(.uppercase)
                     } else {
-                        Text(title).font(ForgeFont.largeTitle)
+                        Text(title).font(ForgeFont.largeTitle).proCaps()
                     }
                 }
                 .foregroundStyle(ForgeColor.text)

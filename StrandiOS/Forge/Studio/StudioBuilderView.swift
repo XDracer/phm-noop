@@ -147,7 +147,7 @@ struct StudioBuilderView: View {
 
     private var runningStart: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(String(localized: "Your running now")).font(ForgeFont.section)
+            Text(String(localized: "Your running now")).font(ForgeFont.section).proCaps()
             Text(String(localized: "There are no runs of yours here yet. Say where you stand and the plan starts there; recorded runs take over as soon as there are some."))
                 .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -189,7 +189,7 @@ struct StudioBuilderView: View {
 
     private var cyclingPower: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(String(localized: "Cycling power")).font(ForgeFont.section)
+            Text(String(localized: "Cycling power")).font(ForgeFont.section).proCaps()
             Text(String(localized: "The power you can hold for a long time, about an hour. With it, rides show watts; without it, they show effort."))
                 .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -217,7 +217,7 @@ struct StudioBuilderView: View {
 
     private var swimTest: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(String(localized: "Your swimming")).font(ForgeFont.section)
+            Text(String(localized: "Your swimming")).font(ForgeFont.section).proCaps()
             Text(String(localized: "Swim 400 m, rest, then 200 m, each as fast as you can hold evenly. With both times, swims show a pace per 100 m; without them, they show effort."))
                 .font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -260,12 +260,12 @@ struct StudioBuilderView: View {
     private var bodyCard: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(String(localized: "Where you train")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                Text(String(localized: "Where you train")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                     .accessibilityAddTraits(.isHeader)
                 placeTiles
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(String(localized: "Experience")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                Text(String(localized: "Experience")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                     .accessibilityAddTraits(.isHeader)
                 Picker(String(localized: "Experience"), selection: $b.setup.experience) {
                     Text(String(localized: "New")).tag(TrainingExperience.beginner)
@@ -284,7 +284,7 @@ struct StudioBuilderView: View {
             if ridesInPlan { cyclingPower }
             if swimsInPlan { swimTest }
             VStack(alignment: .leading, spacing: 0) {
-                Text(String(localized: "Spare these")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                Text(String(localized: "Spare these")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                     .accessibilityAddTraits(.isHeader)
                     .padding(.bottom, 8)
                 ForEach(BodyCare.Part.allCases, id: \.self) { part in
@@ -358,7 +358,7 @@ struct StudioBuilderView: View {
     /// weight goal, what food does and training does not. Read only; the limits are changed where they are set.
     private var healthAndFood: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(String(localized: "Health and food")).font(ForgeFont.section)
+            Text(String(localized: "Health and food")).font(ForgeFont.section).proCaps()
             ForgeGroup {
                 healthLine(symbol: "heart.text.square.fill", tint: ForgeColor.charge,
                            text: StudioBuilderState.healthText(limits))
@@ -538,7 +538,7 @@ struct StudioBuilderView: View {
                 }
                 if let forecast = studio.forecast {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(String(localized: "How fresh you are likely to be")).font(ForgeFont.section)
+                        Text(String(localized: "How fresh you are likely to be")).font(ForgeFont.section).proCaps()
                         StudioForecastChart(forecast: forecast, eventDay: goals.anchorEvent(today: studio.today)?.dueDay)
                             .frame(height: 200)
                     }
@@ -555,7 +555,7 @@ struct StudioBuilderView: View {
     /// The quick path's time and place (B.4.3).
     private var quickTime: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(String(localized: "How much time do you have?")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+            Text(String(localized: "How much time do you have?")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
             Picker(String(localized: "days a week"), selection: $b.quickDays) {
                 ForEach(StudioBuilderState.quickDayOptions, id: \.self) { Text(String(localized: "\($0) days")).tag($0) }
             }
@@ -564,7 +564,7 @@ struct StudioBuilderView: View {
                 ForEach(StudioBuilderState.quickMinuteOptions, id: \.self) { Text(String(localized: "\($0) min")).tag($0) }
             }
             .pickerStyle(.segmented)
-            Text(String(localized: "Where do you train?")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+            Text(String(localized: "Where do you train?")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                 .padding(.top, 8)
             Picker(String(localized: "Where do you train?"), selection: $b.quickPlace) {
                 Text(String(localized: "Gym")).tag(PlanIntent.Place.gym)
@@ -599,7 +599,7 @@ struct StudioBuilderView: View {
                 }
                 .buttonStyle(.plain)
             }
-            Text(String(localized: "Your first week")).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+            Text(String(localized: "Your first week")).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                 .accessibilityAddTraits(.isHeader)
             StudioWeekBoard(days: (0..<7).map { offset in
                                 let day = StudioDay.add(start, offset)
@@ -611,7 +611,7 @@ struct StudioBuilderView: View {
             let repaired = b.adjusted
             if !repaired.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "Adjusted for you")).font(ForgeFont.section)
+                    Text(String(localized: "Adjusted for you")).font(ForgeFont.section).proCaps()
                     ForEach(Array(repaired.enumerated()), id: \.offset) { _, f in
                         Text(StudioFindingText.sentence(f, goals: goals.goals))
                             .font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)

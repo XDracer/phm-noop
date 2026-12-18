@@ -18,7 +18,7 @@ struct StudioMotiveCard: View {
                 .font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)
             ForEach(StudioMotive.Group.allCases, id: \.self) { group in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(StudioMotiveText.group(group)).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+                    Text(StudioMotiveText.group(group)).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
                     ForgeFlowLayout(spacing: 8) {
                         ForEach(StudioMotive.allCases.filter { $0.group == group }, id: \.self) { motive in
                             chip(motive)

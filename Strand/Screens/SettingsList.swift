@@ -100,7 +100,10 @@ struct SettingsRowLabel: View {
             if let icon { SettingsTile(icon: icon) }
             HStack(spacing: 2) {
                 title
-                    .font(.system(.body))
+                    // Night look (PHM): row names in small tracked capitals.
+                    .font(DinNumerals.enabled ? .system(size: 13, weight: .bold) : .system(.body))
+                    .textCase(DinNumerals.enabled ? .uppercase : nil)
+                    .tracking(DinNumerals.enabled ? 1.2 : 0)
                     .foregroundStyle(StrandPalette.textPrimary)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -219,6 +222,8 @@ struct SettingsListTitle: View {
         HStack(spacing: 2) {
             Text(title)
                 .font(.system(.subheadline, weight: .semibold))
+                .textCase(DinNumerals.enabled ? .uppercase : nil)
+                .tracking(DinNumerals.enabled ? 1.4 : 0)
                 .foregroundStyle(StrandPalette.textSecondary)
                 .accessibilityAddTraits(.isHeader)
             if let info {

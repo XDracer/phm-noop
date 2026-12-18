@@ -22,7 +22,7 @@ struct StudioWeekCard: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
                 Text(String(localized: "Time you have"))
-                    .font(ForgeFont.section)
+                    .font(ForgeFont.section).proCaps()
                 Spacer()
                 Text(total)
                     .font(ForgeFont.figure(20))

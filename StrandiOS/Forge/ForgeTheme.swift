@@ -154,7 +154,9 @@ enum ForgeFont {
     /// SF Rounded at `size`, grown with the reader's text size. Figures under 34 points follow Dynamic Type
     /// up to half again their size; larger ones sit inside rings of a fixed diameter and keep their size.
     static func rounded(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> Font {
-        .system(size: scaled(size), weight: weight, design: .rounded)
+        // Night look (PHM): figures in D-DIN, through the same helper the rings use.
+        if ProLook.isOn { return StrandFont.rounded(scaled(size), weight: weight) }
+        return .system(size: scaled(size), weight: weight, design: .rounded)
     }
 
     /// The point size for the current text size. Read per body evaluation, so a change of text size reaches
@@ -635,7 +637,7 @@ struct ForgeSectionTitle: View {
                     // PHM: section names in tracked capitals.
                     Text(title).font(.system(size: 15, weight: .bold)).tracking(1.6).textCase(.uppercase)
                 } else {
-                    Text(title).font(ForgeFont.section)
+                    Text(title).font(ForgeFont.section).proCaps()
                 }
             }
             .foregroundStyle(ForgeColor.text).legibleOnPhoto()

@@ -69,7 +69,7 @@ struct ForgeCoachWhySheet: View {
                     section("Why now", text: trigger)
                     if !readList.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("What the coach read").font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                            Text("What the coach read").font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                             FlowRows(spacing: 6) {
                                 ForEach(readList, id: \.self) { item in
                                     Text(item)
@@ -121,7 +121,7 @@ struct ForgeCoachWhySheet: View {
 
     private func section(_ title: LocalizedStringKey, text: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+            Text(title).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
             Text(text).font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

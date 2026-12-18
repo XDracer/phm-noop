@@ -78,7 +78,7 @@ struct StudioYourWeekCard: View {
     private var heading: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(String(localized: "Your week"))
-                .font(ForgeFont.cardTitle)
+                .font(ForgeFont.cardTitle).proCaps()
                 .foregroundStyle(ForgeColor.text)
                 .accessibilityAddTraits(.isHeader)
             Text(recap.good ? String(localized: "A good week.")

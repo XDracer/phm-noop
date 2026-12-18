@@ -182,7 +182,7 @@ struct ForgeChargeDetailView: View {
                             let figure = "\(Int(value.rounded())) %"
                             return "Why \(figure)?"
                         } ?? "What shaped it")
-                            .font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                            .font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                         Spacer()
                         ForgeBadge(text: Self.confidenceWord(breakdown.confidence), tone: .neutral)
                     }

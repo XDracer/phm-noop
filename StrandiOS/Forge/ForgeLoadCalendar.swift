@@ -26,7 +26,7 @@ struct ForgeLoadCalendar: View {
                 let interval = week.flatMap(Self.weekInterval)
                 VStack(alignment: .leading, spacing: NoopMetrics.space1) {
                     Text(current ? TrainingFlagshipText.loadCalendarTitle : (interval ?? TrainingFlagshipText.loadCalendarTitle))
-                        .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                        .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                     if current, let interval {
                         Text(interval).font(ForgeFont.caption).foregroundStyle(ForgeColor.secondary)
                     }
@@ -192,7 +192,7 @@ struct ForgeLoadCalendar: View {
         VStack(alignment: .leading, spacing: NoopMetrics.space2) {
             Divider().overlay(StrandPalette.hairline)
             Text(TrainingFlagshipText.dayDate(day.day)?.formatted(.dateTime.weekday(.wide).day().month(.wide)) ?? day.day)
-                .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
             if day.done.isEmpty {
                 Text(day.isFuture ? String(localized: "No recorded sessions yet") : String(localized: "No sessions recorded on this day"))
                     .font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)

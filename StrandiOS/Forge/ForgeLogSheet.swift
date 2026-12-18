@@ -75,7 +75,7 @@ struct ForgeLogSheet: View {
                 }
                 if hydrationEnabled { waterCounter }
                 if coachFeatureEnabled {
-                    Text("Log with the coach").font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                    Text("Log with the coach").font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                     HStack(spacing: 0) {
                         coachButton(.coachWrite, "Write", "bubble.left.fill")
                         coachButton(.coachSpeak, "Speak", "mic.fill")
@@ -90,7 +90,7 @@ struct ForgeLogSheet: View {
                     Rectangle().fill(ForgeColor.separator).frame(height: 0.5).padding(.vertical, 2)
                 }
                 if !stacks.isEmpty {
-                    Text("Your sets").font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                    Text("Your sets").font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                     FlowRows(spacing: 8) {
                         ForEach(stacks, id: \.id) { stack in
                             Button { Task { await apply(stack) } } label: {
@@ -111,7 +111,7 @@ struct ForgeLogSheet: View {
                         }
                     }
                 }
-                Text("Log yourself").font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                Text("Log yourself").font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: 4),
                           spacing: 16) {
                     ForEach(direct) { item in

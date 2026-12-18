@@ -53,7 +53,7 @@ struct FoodMealEditor: View {
             Form {
                 Section {
                     TextField("Name", text: $name)
-                        .font(ForgeFont.cardTitle)
+                        .font(ForgeFont.cardTitle).proCaps()
                         .submitLabel(.done)
                 }
                 Section {

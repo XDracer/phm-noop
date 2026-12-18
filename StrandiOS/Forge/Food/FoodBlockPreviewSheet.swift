@@ -100,7 +100,7 @@ struct FoodBlockPreviewSheet: View {
             VStack(alignment: .leading, spacing: 12) {
                 // The dish names the card, so the page title can stay short and nothing is cut.
                 Text(block.block.name.isEmpty ? String(localized: "Pot") : block.block.name)
-                    .font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                    .font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(verbatim: FoodText.kcal(portion[.energyKcal] ?? 0))
                         .font(ForgeFont.figure(34)).monospacedDigit().foregroundStyle(ForgeColor.text)

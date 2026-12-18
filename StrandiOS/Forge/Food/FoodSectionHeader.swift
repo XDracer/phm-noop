@@ -17,7 +17,7 @@ struct FoodSectionHeader: View {
 
     private func label(chevron: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text)
+            Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text)
             if chevron {
                 Image(systemName: "chevron.right").font(.headline).foregroundStyle(ForgeColor.tertiary)
             }

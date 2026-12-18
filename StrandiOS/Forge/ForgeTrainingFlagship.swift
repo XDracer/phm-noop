@@ -259,7 +259,7 @@ struct ForgeTrainingFlagship: View {
     }
 
     private func sectionTitle(_ title: String) -> some View {
-        Text(title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+        Text(title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
             .accessibilityAddTraits(.isHeader)
             .padding(.horizontal, 4).padding(.top, 12)
     }
@@ -280,7 +280,7 @@ struct ForgeTrainingBodySection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if !onlyUrgent {
-                Text(TrainingFlagshipText.yourBody).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                Text(TrainingFlagshipText.yourBody).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                     .accessibilityAddTraits(.isHeader)
                     .padding(.horizontal, 4).padding(.top, 12)
             }
@@ -442,7 +442,7 @@ struct ForgeLadderPlanPage: View {
                     header(state)
                     days(state)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(TrainingFlagshipText.howItGrowsTitle).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+                        Text(TrainingFlagshipText.howItGrowsTitle).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                         Text(state.plan.tier == .ambitious ? TrainingFlagshipText.howItGrowsRace
                                                            : TrainingFlagshipText.howItGrows).font(ForgeFont.body).foregroundStyle(ForgeColor.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -521,7 +521,7 @@ struct ForgeLadderPlanPage: View {
         let today = Repository.localDayKey(Date())
         let shown = s.week.filter { $0.day >= today && LadderProgress.step(of: $0) != nil }
         return VStack(alignment: .leading, spacing: 8) {
-            Text(TrainingFlagshipText.comingDays).font(ForgeFont.cardTitle).foregroundStyle(ForgeColor.text)
+            Text(TrainingFlagshipText.comingDays).font(ForgeFont.cardTitle).proCaps().foregroundStyle(ForgeColor.text)
                 .padding(.horizontal, 4)
             ForgeGroup {
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, entry in
@@ -819,7 +819,7 @@ struct ForgeFitnessProfileCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(FitnessProfileText.title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+            Text(FitnessProfileText.title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                 .accessibilityAddTraits(.isHeader)
                 .padding(.horizontal, 4).padding(.top, 12)
             if let profile {
@@ -919,7 +919,7 @@ struct ForgeWhatWorksCard: View {
         VStack(alignment: .leading, spacing: 8) {
             if !findings.isEmpty {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(WhatWorksText.title).font(ForgeFont.section).foregroundStyle(ForgeColor.text).legibleOnPhoto()
+                    Text(WhatWorksText.title).font(ForgeFont.section).proCaps().foregroundStyle(ForgeColor.text).legibleOnPhoto()
                         .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button { explaining.toggle() } label: {
