@@ -2730,6 +2730,29 @@ final class AppModel: ObservableObject {
         #endif
     }
 
+    /// One backup wake at a single moment, used while the next alarm is skipped. Clears every repeating backup
+    /// first, under the same identifiers, so a later re-arm replaces it cleanly. No-op on macOS.
+    static func scheduleOneShotSmartAlarmBackup(at fire: Date) {
+        #if os(iOS)
+        let ids = smartAlarmBackupIds
+        let baseId = smartAlarmBackupId
+        smartAlarmNotificationQueue.async {
+            let center = UNUserNotificationCenter.current()
+            center.removePendingNotificationRequests(withIdentifiers: ids)
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Smart alarm")
+            content.body = String(localized: "Backup wake: your smart alarm time is here.")
+            content.sound = .default
+            let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+            let trigger = UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
+            center.getNotificationSettings { settings in
+                guard settings.authorizationStatus == .authorized else { return }
+                center.add(UNNotificationRequest(identifier: baseId, content: content, trigger: trigger))
+            }
+        }
+        #endif
+    }
+
     /// Cancel the smart-alarm backup wake notification(s). Called on disarm. No-op on macOS.
     static func cancelSmartAlarmBackupNotification() {
         #if os(iOS)
@@ -2924,6 +2947,12 @@ final class AppModel: ObservableObject {
             Self.cancelSmartAlarmBackupNotification()
             return
         }
+        // A skipped alarm: the repeating backups would still ring at the skipped time, so only the next real
+        // fire gets a one-shot backup. The daily re-arm after the skipped moment restores the repeating ones.
+        if SmartAlarmSkip.pending() != nil {
+            Self.scheduleOneShotSmartAlarmBackup(at: next)
+            return
+        }
         // Replace (remove + re-add by stable identifier) on every re-arm so the backup never stacks.
         // The log sink hops to the main actor because the auth check completes off-main and LiveState is
         // @MainActor - the same Task hop the importTraceSink uses.
@@ -2948,6 +2977,7 @@ final class AppModel: ObservableObject {
     nonisolated static func nextSmartAlarmDate(minutes: Int,
                                                weekdays: Set<Int>,
                                                overrides: [Int: Int] = [:],
+                                               skipping skipped: Date? = nil,
                                                from now: Date = Date(),
                                                calendar cal: Calendar = .current) -> Date? {
         let valid = weekdays.filter { (1...7).contains($0) }
@@ -2971,6 +3001,8 @@ final class AppModel: ObservableObject {
             let minute = wakeMin % 60
             guard let fire = cal.date(bySettingHour: hour, minute: minute, second: 0, of: day) else { continue }
             if fire <= now { continue }
+            // "Skip next alarm" (`SmartAlarmSkip`): step over the one fire the wearer skipped.
+            if let skipped, abs(fire.timeIntervalSince(skipped)) < 60 { continue }
             return fire
         }
         return nil

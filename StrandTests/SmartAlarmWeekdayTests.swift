@@ -27,6 +27,21 @@ final class SmartAlarmWeekdayTests: XCTestCase {
 
     // MARK: nextSmartAlarmDate
 
+    /// "Skip next alarm": the skipped fire is stepped over, the following one is returned, and a skip that
+    /// matches no fire changes nothing.
+    func testSkippingStepsOverOnlyTheSkippedFire() {
+        let today7 = wed(7, 0)
+        let daily = AppModel.nextSmartAlarmDate(minutes: 7 * 60, weekdays: [], skipping: today7,
+                                                from: wed(6, 0), calendar: cal)
+        XCTAssertEqual(daily, cal.date(byAdding: .day, value: 1, to: today7))
+        let weekly = AppModel.nextSmartAlarmDate(minutes: 7 * 60, weekdays: [4], skipping: today7,
+                                                 from: wed(6, 0), calendar: cal)
+        XCTAssertEqual(weekly, cal.date(byAdding: .day, value: 7, to: today7))
+        let unrelated = AppModel.nextSmartAlarmDate(minutes: 7 * 60, weekdays: [], skipping: wed(9, 0),
+                                                    from: wed(6, 0), calendar: cal)
+        XCTAssertEqual(unrelated, today7)
+    }
+
     func testDailyScheduleCoversEveryWakeMinuteAndRequiresAStrictlyFutureFire() {
         let start = 1_781_654_400 // 2026-06-17 00:00 UTC
         let now = 1_781_699_696   // 2026-06-17 12:34:56 UTC

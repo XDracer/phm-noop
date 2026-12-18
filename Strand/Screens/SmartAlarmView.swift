@@ -38,6 +38,8 @@ struct SmartAlarmView: View {
     // FrameRouter). ≥2 = the strap is persistently refusing the alarm (a corrupted clock/alarm register),
     // which the strapRejectedCard surfaces with reset guidance. @AppStorage so it updates live.
     @AppStorage("alarm.rejectStreak") private var alarmRejectStreak = 0
+    /// The fire skipped with "Skip next alarm" (`SmartAlarmSkip`), as epoch seconds; 0 when none.
+    @AppStorage(SmartAlarmSkip.key) private var skippedFireEpoch: Double = 0
     /// Calendar weekday numbers laid out Monday-first (Mon…Sun → 2,3,4,5,6,7,1), matching AutomationsView.
     private nonisolated static let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
 
@@ -384,6 +386,8 @@ struct SmartAlarmView: View {
                     if !followsPhoneAlarm {
                         Divider().overlay(StrandPalette.hairline)
                         alarmWeekdayPicker
+                        Divider().overlay(StrandPalette.hairline)
+                        skipNextAlarmRow
                     }
                     // #864: a WHOOP 5/MG only arms its firmware alarm when Protocol probes is on (see
                     // BLEManager.armStrapAlarm, which logs "not armed" and returns otherwise). Without this
@@ -442,6 +446,39 @@ struct SmartAlarmView: View {
             // still reads it, and the time is back as it was if the day is selected again.
             .onChangeCompat(of: behavior.smartAlarmWeekdays) { _ in model.applySmartAlarm() }
             .onChangeCompat(of: behavior.smartAlarmFollowsPhone) { _ in model.applySmartAlarm() }
+        }
+    }
+
+    /// "Skip next alarm" (from Aura): passes over the one coming fire and keeps the alarm on, so a day off does not
+    /// mean switching the alarm off and forgetting to switch it back. Undo puts the skipped fire back.
+    @ViewBuilder private var skipNextAlarmRow: some View {
+        let now = Date()
+        if skippedFireEpoch > now.timeIntervalSince1970 {
+            let skipped = Date(timeIntervalSince1970: skippedFireEpoch)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Skipped: \(NextStrapAlarm.Style.app.format(skipped, skeleton: "EEE d MMM"))")
+                    .font(StrandFont.footnote)
+                    .foregroundStyle(StrandPalette.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button {
+                    SmartAlarmSkip.clear()
+                    skippedFireEpoch = 0
+                    model.applySmartAlarm()
+                } label: {
+                    Text("Undo skip")
+                }
+                .buttonStyle(NoopButtonStyle(.secondary, fullWidth: true))
+            }
+        } else if let next = nextStrapAlarm(from: now) {
+            Button {
+                SmartAlarmSkip.skip(next)
+                skippedFireEpoch = next.timeIntervalSince1970
+                model.applySmartAlarm()
+            } label: {
+                Text("Skip next alarm")
+            }
+            .buttonStyle(NoopButtonStyle(.secondary, fullWidth: true))
+            .accessibilityHint(Text("The alarm stays on and wakes you again the time after."))
         }
     }
 

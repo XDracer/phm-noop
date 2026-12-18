@@ -26,9 +26,11 @@ enum NextStrapAlarm {
     }
 
     static func resolve(enabled: Bool, willArm: Bool, minutes: Int, weekdays: Set<Int>, overrides: [Int: Int],
-                        followsPhone: Bool = false, phoneAlarmEpoch: Int? = nil, from now: Date) -> Resolved {
+                        followsPhone: Bool = false, phoneAlarmEpoch: Int? = nil,
+                        skipping: Date? = SmartAlarmSkip.pending(), from now: Date) -> Resolved {
         let schedule = enabled && !followsPhone
-            ? AppModel.nextSmartAlarmDate(minutes: minutes, weekdays: weekdays, overrides: overrides, from: now)
+            ? AppModel.nextSmartAlarmDate(minutes: minutes, weekdays: weekdays, overrides: overrides,
+                                          skipping: skipping, from: now)
             : nil
         let plan = PhoneAlarmFollow.plan(enabled: enabled && willArm, followsPhone: followsPhone,
                                          phoneAlarmEpoch: phoneAlarmEpoch,
